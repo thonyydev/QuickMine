@@ -1,0 +1,130 @@
+plugins {
+    id 'dev.architectury.loom' version '1.17-SNAPSHOT' apply false
+    id 'architectury-plugin' version '3.5-SNAPSHOT'
+    id 'com.gradleup.shadow' version '9.4.3' apply false
+    id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
+}
+
+// .\gradlew.bat publishMods uploads both loaders to CurseForge and Modrinth.
+// Tokens come from environment variables or a .env file next to this one (KEY=value, no quotes).
+// Modrinth is skipped while modrinth_id is empty. A missing token for a used site means a dry run
+// (files go to build/publishMods, nothing is sent).
+def dotEnv = new Properties()
+if (file('.env').exists()) file('.env').withInputStream { dotEnv.load(it) }
+def secret = { String key ->
+    providers.environmentVariable(key).orElse(providers.provider { dotEnv.getProperty(key)?.trim() ?: null })
+}
+def useModrinth = !rootProject.modrinth_id.isBlank()
+
+publishMods {
+    changelog = providers.fileContents(layout.projectDirectory.file('CHANGELOG.md')).asText
+    type = [release: STABLE, beta: BETA, alpha: ALPHA][rootProject.release_type]
+    dryRun = secret('CURSEFORGE_TOKEN').getOrNull() == null
+            || (useModrinth && secret('MODRINTH_TOKEN').getOrNull() == null)
+
+    def cf = curseforgeOptions {
+        accessToken = secret('CURSEFORGE_TOKEN')
+        projectId = rootProject.curseforge_id
+        minecraftVersions.add(rootProject.minecraft_version)
+        javaVersions.add(JavaVersion.VERSION_21)
+        client = true
+        server = true
+        requires('architectury-api')
+    }
+    def mr = modrinthOptions {
+        accessToken = secret('MODRINTH_TOKEN')
+        projectId = rootProject.modrinth_id
+        minecraftVersions.add(rootProject.minecraft_version)
+        environment = CLIENT_AND_SERVER
+        requires('architectury-api')
+    }
+
+    def loader = { target, shared, String id, String name ->
+        target.from(shared)
+        target.file(project(":$id"))
+        target.modLoaders.add(id)
+        target.version = "${project.version}-$id"
+        target.displayName = "${rootProject.mod_name} ${rootProject.mod_version} ($name)"
+        if (id == 'fabric') {
+            target.requires('fabric-api')
+            target.optional('modmenu')
+        }
+    }
+    [fabric: 'Fabric', neoforge: 'NeoForge'].each { id, name ->
+        curseforge("curseforge$name") { loader(delegate, cf, id, name) }
+        if (useModrinth) {
+            modrinth("modrinth$name") { loader(delegate, mr, id, name) }
+        }
+    }
+}
+
+architectury {
+    minecraft = project.minecraft_version
+}
+
+allprojects {
+    group = rootProject.maven_group
+    version = "${rootProject.mod_version}+${rootProject.minecraft_version}"
+}
+
+subprojects {
+    apply plugin: 'dev.architectury.loom'
+    apply plugin: 'architectury-plugin'
+    apply plugin: 'maven-publish'
+
+    base {
+        // Set up a suffixed format for the mod jar names, e.g. `example-fabric`.
+        archivesName = "$rootProject.archives_name-$project.name"
+    }
+
+    repositories {
+        maven {
+            name = "Terraformers"
+            url = "https://maven.terraformersmc.com/"
+        }
+    }
+
+    loom {
+        silentMojangMappingsLicense()
+    }
+
+    dependencies {
+        minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
+        mappings loom.officialMojangMappings()
+    }
+
+    java {
+        // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
+        // if it is present.
+        // If you remove this line, sources will not be generated.
+        withSourcesJar()
+
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        it.options.release = 21
+    }
+
+    // Configure Maven publishing.
+    publishing {
+        publications {
+            mavenJava(MavenPublication) {
+                artifactId = base.archivesName.get()
+                from components.java
+            }
+        }
+
+        // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
+        repositories {
+            // Add repositories to publish to here.
+            // Notice: This block does NOT have the same function as the block in the top level.
+            // The repositories here will be used for publishing your artifact, not for
+            // retrieving dependencies.
+        }
+    }
+}
+
+// Never publish a build whose tests fail.
+tasks.matching { it.name ==~ /publish(Curseforge|Modrinth).+/ }.configureEach { dependsOn ':common:test' }
