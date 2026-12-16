@@ -28,14 +28,12 @@ publishMods {
         javaVersions.add(JavaVersion.VERSION_21)
         client = true
         server = true
-        requires('architectury-api')
     }
     def mr = modrinthOptions {
         accessToken = secret('MODRINTH_TOKEN')
         projectId = rootProject.modrinth_id
         minecraftVersions.add(rootProject.minecraft_version)
         environment = CLIENT_AND_SERVER
-        requires('architectury-api')
     }
 
     def loader = { target, shared, String id, String name ->
@@ -44,6 +42,8 @@ publishMods {
         target.modLoaders.add(id)
         target.version = "${project.version}-$id"
         target.displayName = "${rootProject.mod_name} ${rootProject.mod_version} ($name)"
+        // Declared here, not in the shared options: a destination's own requires() replaces inherited ones.
+        target.requires('architectury-api')
         if (id == 'fabric') {
             target.requires('fabric-api')
             target.optional('modmenu')
