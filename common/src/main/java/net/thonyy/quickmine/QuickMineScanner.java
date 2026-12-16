@@ -150,7 +150,7 @@ public final class QuickMineScanner {
                 && !player.blockActionRestricted(level, pos, mode)
                 && level.mayInteract(player, pos) // spawn protection and world border; destroyBlock skips them
                 && (!(state.getBlock() instanceof GameMasterBlock) || player.canUseGameMasterBlocks())
-                && player.getMainHandItem().canDestroyBlock(state, level, pos, player);
+                && player.getMainHandItem().getItem().canAttackBlock(state, level, pos, player);
     }
 
     static void enqueueNeighbors(

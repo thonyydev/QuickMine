@@ -10,15 +10,15 @@ import static org.junit.jupiter.api.Assertions.*;
 class VeinMatcherTest {
     @Test void perMaterialGroupsLinkVariants() {
         for (String tag : List.of("minecraft:iron_ores", "minecraft:copper_ores", "minecraft:oak_logs",
-                "minecraft:crimson_stems", "c:ores/iron", "c:ores/ruby")) {
-            assertTrue(VeinMatcher.isVariantTag(ResourceLocation.parse(tag)), tag);
+                "minecraft:crimson_stems", "forge:ores/iron", "forge:ores/ruby", "c:iron_ores")) {
+            assertTrue(VeinMatcher.isVariantTag(new ResourceLocation(tag)), tag);
         }
     }
 
     @Test void broadGroupsWouldMergeDifferentVeinsAndAreIgnored() {
         for (String tag : List.of("minecraft:logs", "minecraft:logs_that_burn", "minecraft:overworld_natural_logs",
-                "c:ores", "c:ores/", "c:ores_in_ground/stone", "minecraft:mineable/pickaxe", "example:iron_ores")) {
-            assertFalse(VeinMatcher.isVariantTag(ResourceLocation.parse(tag)), tag);
+                "c:ores", "forge:ores", "forge:ores/", "forge:ores_in_ground/stone", "minecraft:mineable/pickaxe", "example:iron_ores")) {
+            assertFalse(VeinMatcher.isVariantTag(new ResourceLocation(tag)), tag);
         }
     }
 }

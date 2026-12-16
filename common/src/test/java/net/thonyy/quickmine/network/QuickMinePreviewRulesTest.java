@@ -1,8 +1,7 @@
 package net.thonyy.quickmine.network;
 
 import io.netty.buffer.Unpooled;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -13,10 +12,10 @@ import static org.junit.jupiter.api.Assertions.*;
 class QuickMinePreviewRulesTest {
     @Test void serverLimitsAndWhitelistSurviveNetworkRoundTrip() {
         var expected = new QuickMinePreviewRules(73, true, true, false, List.of("minecraft:stone", "minecraft:oak_log"));
-        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), RegistryAccess.EMPTY);
+        var buffer = new FriendlyByteBuf(Unpooled.buffer());
         try {
-            QuickMinePreviewRules.STREAM_CODEC.encode(buffer, expected);
-            var actual = QuickMinePreviewRules.STREAM_CODEC.decode(buffer);
+            expected.write(buffer);
+            var actual = QuickMinePreviewRules.read(buffer);
             assertEquals(expected, actual);
             assertFalse(buffer.isReadable());
         } finally {
@@ -33,14 +32,14 @@ class QuickMinePreviewRulesTest {
     }
 
     @Test void malformedListSizeIsRejectedBeforeAllocating() {
-        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), RegistryAccess.EMPTY);
+        var buffer = new FriendlyByteBuf(Unpooled.buffer());
         try {
             buffer.writeVarInt(64);
             buffer.writeBoolean(true);
             buffer.writeBoolean(false);
             buffer.writeBoolean(true);
             buffer.writeVarInt(QuickMinePreviewRules.MAX_BLOCK_IDS + 1);
-            assertThrows(IllegalArgumentException.class, () -> QuickMinePreviewRules.STREAM_CODEC.decode(buffer));
+            assertThrows(IllegalArgumentException.class, () -> QuickMinePreviewRules.read(buffer));
         } finally {
             buffer.release();
         }

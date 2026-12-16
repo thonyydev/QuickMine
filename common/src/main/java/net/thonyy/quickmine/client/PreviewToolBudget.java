@@ -1,8 +1,6 @@
 package net.thonyy.quickmine.client;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.Tool;
 import net.thonyy.quickmine.ToolProtection;
 
 /** Conservative projection on a copy: never damages the player's actual tool or consumes RNG. */
@@ -26,10 +24,7 @@ public final class PreviewToolBudget {
         if (creative || !tool.isDamageableItem() || destroySpeed == 0) {
             return;
         }
-        Tool component = tool.get(DataComponents.TOOL);
-        // Vanilla tools expose their cost here. Unknown modded tools reserve at least one point.
-        int damage = component == null ? 1 : Math.max(0, component.damagePerBlock());
-        long nextDamage = (long) tool.getDamageValue() + damage;
+        long nextDamage = (long) tool.getDamageValue() + ToolProtection.damagePerBlock(tool);
         broken = nextDamage >= tool.getMaxDamage();
         tool.setDamageValue((int) Math.min(nextDamage, tool.getMaxDamage()));
     }

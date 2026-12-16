@@ -1,5 +1,6 @@
 package net.thonyy.quickmine.config;
 
+import net.minecraft.util.Mth;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import dev.architectury.platform.Platform;
@@ -48,11 +49,11 @@ public final class QuickMineConfig {
                 if (loaded == null) {
                     throw new IllegalArgumentException("Empty configuration");
                 }
-                loaded.maxBlocks = Math.clamp(loaded.maxBlocks, 1, 256);
+                loaded.maxBlocks = Mth.clamp(loaded.maxBlocks, 1, 256);
                 loaded.allowedBlocks = normalizeBlockIds(loaded.allowedBlocks);
                 loaded.exhaustionPerBlock = Float.isNaN(loaded.exhaustionPerBlock)
                         ? new Settings().exhaustionPerBlock
-                        : Math.clamp(loaded.exhaustionPerBlock, 0.0F, MAX_EXHAUSTION_PER_BLOCK);
+                        : Mth.clamp(loaded.exhaustionPerBlock, 0.0F, MAX_EXHAUSTION_PER_BLOCK);
                 data = loaded;
                 return true;
             }

@@ -120,7 +120,7 @@ public final class QuickMineConfigScreen extends Screen {
         if (!serverControlled) {
             for (String id : allowedBlocks) {
                 // Tags are only known inside a world (and datapacks can add them), so only block ids are checked.
-                if (!id.startsWith(BlockFilter.TAG_PREFIX) && !BuiltInRegistries.BLOCK.containsKey(ResourceLocation.parse(id))) {
+                if (!id.startsWith(BlockFilter.TAG_PREFIX) && !BuiltInRegistries.BLOCK.containsKey(new ResourceLocation(id))) {
                     errorMessage = Component.translatable("screen.quickmine.config.allowed_blocks.unknown", id);
                     return;
                 }
@@ -137,6 +137,7 @@ public final class QuickMineConfigScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        renderBackground(graphics); // 1.20.1 screens draw their own background
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.drawCenteredString(font, title, width / 2, top, 0xFFFFFFFF);
         graphics.drawCenteredString(font, Component.translatable("screen.quickmine.config.max_blocks.description"),

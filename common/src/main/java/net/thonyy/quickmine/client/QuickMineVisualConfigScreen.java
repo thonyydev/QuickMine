@@ -65,6 +65,7 @@ public final class QuickMineVisualConfigScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        renderBackground(graphics); // 1.20.1 screens draw their own background
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.drawCenteredString(font, title, width / 2, top, 0xFFFFFFFF);
         graphics.drawWordWrap(font, Component.translatable("screen.quickmine.visual.description"),

@@ -3,141 +3,70 @@ package net.thonyy.quickmine.network;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.platform.Platform;
 import dev.architectury.utils.Env;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import io.netty.buffer.Unpooled;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.thonyy.quickmine.QuickMine;
 import net.thonyy.quickmine.QuickMineState;
 import net.thonyy.quickmine.client.QuickMineClientNetworking;
 
-
+/** 1.20.1 has no payload types: each packet is a channel id plus a hand-written buffer. */
 public final class QuickMineNetworking {
 
-    public static final CustomPacketPayload.Type<QuickMineStatePayload> QUICKMINE_STATE =
-            new CustomPacketPayload.Type<>(
-                    ResourceLocation.fromNamespaceAndPath(
-                            QuickMine.MOD_ID,
-                            "state"
-                    )
-            );
+    /** C2S: one boolean, whether the activation key is active. */
+    public static final ResourceLocation QUICKMINE_STATE = new ResourceLocation(QuickMine.MOD_ID, "state");
+    /** S2C: one varint, the number of blocks mined, for the HUD. */
+    public static final ResourceLocation RESULT = new ResourceLocation(QuickMine.MOD_ID, "result");
 
     public static void register() {
-        NetworkManager.registerReceiver(
-                NetworkManager.Side.C2S,
-                QUICKMINE_STATE,
-                QuickMineStatePayload.STREAM_CODEC,
-                (payload, context) -> {
-                    context.queue(() -> {
-                        if (context.getPlayer() instanceof ServerPlayer player) {
-                            boolean isActive =
-                                    payload.active();
-
-                            QuickMineState.setActive(
-                                    player.getUUID(),
-                                    isActive
-                            );
-                            if (isActive) {
-                                sendPreviewRules(player);
-                            }
-                        }
-                    });
+        NetworkManager.registerReceiver(NetworkManager.Side.C2S, QUICKMINE_STATE, (buf, context) -> {
+            boolean active = buf.readBoolean();
+            context.queue(() -> {
+                if (context.getPlayer() instanceof ServerPlayer player) {
+                    QuickMineState.setActive(player.getUUID(), active);
+                    if (active) {
+                        sendPreviewRules(player);
+                    }
                 }
-        );
+            });
+        });
 
         if (Platform.getEnvironment() == Env.CLIENT) {
             QuickMineClientNetworking.register();
-        } else {
-            NetworkManager.registerS2CPayloadType(QuickMineResultPayload.TYPE, QuickMineResultPayload.STREAM_CODEC);
-            NetworkManager.registerS2CPayloadType(QuickMinePreviewRules.TYPE, QuickMinePreviewRules.STREAM_CODEC);
         }
     }
 
     public static void sendPreviewRules(ServerPlayer player) {
-        if (!NetworkManager.canPlayerReceive(player, QuickMinePreviewRules.TYPE)) {
+        if (!NetworkManager.canPlayerReceive(player, QuickMinePreviewRules.ID)) {
             return;
         }
         QuickMinePreviewRules rules = QuickMinePreviewRules.current();
         // An unusually large whitelist disables only the remote preview.
         if (rules.allowedBlocks().size() <= QuickMinePreviewRules.MAX_BLOCK_IDS) {
-            NetworkManager.sendToPlayer(player, rules);
+            FriendlyByteBuf buf = newBuffer();
+            rules.write(buf);
+            NetworkManager.sendToPlayer(player, QuickMinePreviewRules.ID, buf);
         }
     }
 
     public static void sendState(boolean active) {
-        NetworkManager.sendToServer(
-                new QuickMineStatePayload(active)
-        );
+        FriendlyByteBuf buf = newBuffer();
+        buf.writeBoolean(active);
+        NetworkManager.sendToServer(QUICKMINE_STATE, buf);
     }
 
-    public static void sendResult(
-            ServerPlayer player,
-            int blocks
-    ) {
-        if (!NetworkManager.canPlayerReceive(player, QuickMineResultPayload.TYPE)) {
+    public static void sendResult(ServerPlayer player, int blocks) {
+        if (!NetworkManager.canPlayerReceive(player, RESULT)) {
             return;
         }
-        NetworkManager.sendToPlayer(
-                player,
-                new QuickMineResultPayload(blocks)
-        );
+        FriendlyByteBuf buf = newBuffer();
+        buf.writeVarInt(blocks);
+        NetworkManager.sendToPlayer(player, RESULT, buf);
     }
 
-    public record QuickMineStatePayload(
-            boolean active
-    ) implements CustomPacketPayload {
-
-        public static final StreamCodec<
-                RegistryFriendlyByteBuf,
-                QuickMineStatePayload
-                > STREAM_CODEC =
-                StreamCodec.of(
-                        (buf, payload) ->
-                                buf.writeBoolean(payload.active()),
-
-                        buf ->
-                                new QuickMineStatePayload(
-                                        buf.readBoolean()
-                                )
-                );
-
-        @Override
-        public Type<? extends CustomPacketPayload> type() {
-            return QUICKMINE_STATE;
-        }
-    }
-
-    public record QuickMineResultPayload(
-            int blocks
-    ) implements CustomPacketPayload {
-
-        public static final Type<QuickMineResultPayload> TYPE =
-                new Type<>(
-                        ResourceLocation.fromNamespaceAndPath(
-                                QuickMine.MOD_ID,
-                                "result"
-                        )
-                );
-
-        public static final StreamCodec<
-                RegistryFriendlyByteBuf,
-                QuickMineResultPayload
-                > STREAM_CODEC =
-                StreamCodec.of(
-                        (buf, payload) ->
-                                buf.writeVarInt(payload.blocks()),
-
-                        buf ->
-                                new QuickMineResultPayload(
-                                        buf.readVarInt()
-                                )
-                );
-
-        @Override
-        public Type<? extends CustomPacketPayload> type() {
-            return TYPE;
-        }
+    private static FriendlyByteBuf newBuffer() {
+        return new FriendlyByteBuf(Unpooled.buffer());
     }
 
     private QuickMineNetworking() {

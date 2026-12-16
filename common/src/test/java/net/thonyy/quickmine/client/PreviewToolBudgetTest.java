@@ -1,12 +1,9 @@
 package net.thonyy.quickmine.client;
 
 import net.minecraft.SharedConstants;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.Bootstrap;
-import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.Tool;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -47,7 +44,7 @@ class PreviewToolBudgetTest {
 
     @Test void creativeEmptyHandAndUnbreakableToolsDoNotRunOut() {
         var unbreakable = pickaxeWithUses(1);
-        unbreakable.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+        unbreakable.getOrCreateTag().putBoolean("Unbreakable", true);
         for (var budget : List.of(new PreviewToolBudget(pickaxeWithUses(1), true, true),
                 new PreviewToolBudget(ItemStack.EMPTY, false, true),
                 new PreviewToolBudget(unbreakable, false, true))) {
@@ -68,24 +65,14 @@ class PreviewToolBudgetTest {
         assertFalse(new PreviewToolBudget(pickaxeWithUses(1), false, true).canContinue());
     }
 
-    @Test void customToolCostIsRespected() {
-        var tool = pickaxeWithUses(7);
-        tool.set(DataComponents.TOOL, new Tool(List.of(), 1.0F, 3, true));
-        var budget = new PreviewToolBudget(tool, false, true);
+    @Test void swordCostOfTwoPerBlockIsRespected() {
+        var sword = new ItemStack(Items.IRON_SWORD);
+        sword.setDamageValue(sword.getMaxDamage() - 5);
+        var budget = new PreviewToolBudget(sword, false, true);
         budget.acceptBlock(1.5F);
         assertTrue(budget.canContinue());
         budget.acceptBlock(1.5F);
         assertFalse(budget.canContinue());
-        assertEquals(tool.getMaxDamage() - 7, tool.getDamageValue());
-    }
-
-    @Test void toolsWithZeroCostKeepTheirDurability() {
-        var tool = pickaxeWithUses(1);
-        tool.set(DataComponents.TOOL, new Tool(List.of(), 1.0F, 0, true));
-        var budget = new PreviewToolBudget(tool, false, true);
-        for (int i = 0; i < 256; i++) {
-            budget.acceptBlock(1.5F);
-        }
-        assertTrue(budget.canContinue());
+        assertEquals(sword.getMaxDamage() - 5, sword.getDamageValue());
     }
 }

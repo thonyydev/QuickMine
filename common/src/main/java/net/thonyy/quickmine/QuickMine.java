@@ -17,7 +17,7 @@ public final class QuickMine {
         QuickMineCommands.register();
         PlayerEvent.PLAYER_JOIN.register(player -> QuickMineState.remove(player.getUUID()));
         PlayerEvent.PLAYER_QUIT.register(player -> QuickMineState.remove(player.getUUID()));
-        PlayerEvent.PLAYER_RESPAWN.register((player, conqueredEnd, reason) -> QuickMineState.remove(player.getUUID()));
+        PlayerEvent.PLAYER_RESPAWN.register((player, conqueredEnd) -> QuickMineState.remove(player.getUUID()));
         LifecycleEvent.SERVER_STOPPED.register(server -> QuickMineState.clear());
     }
 

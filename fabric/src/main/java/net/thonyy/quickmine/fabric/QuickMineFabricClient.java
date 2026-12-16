@@ -22,7 +22,7 @@ public final class QuickMineFabricClient
         WorldRenderEvents.START.register(context -> QuickMineOutlineRenderer.beginFrame());
         WorldRenderEvents.BLOCK_OUTLINE.register((context, outline) -> {
             QuickMineOutlineRenderer.render(context.matrixStack(), context.consumers(), context.camera(),
-                    outline.blockPos(), context.translucentBlockOutline());
+                    outline.blockPos());
             return true;
         });
     }

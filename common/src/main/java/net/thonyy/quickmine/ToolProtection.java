@@ -1,19 +1,18 @@
 package net.thonyy.quickmine;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.Tool;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class ToolProtection {
     public static boolean wouldBreak(ItemStack stack) {
-        if (!stack.isDamageableItem()) {
-            return false;
-        }
-        Tool tool = stack.get(DataComponents.TOOL);
-        // Unknown modded tools get a conservative one-point reserve.
-        int damage = tool == null ? 1 : Math.max(0, tool.damagePerBlock());
-        return damage > 0 && stack.getMaxDamage() - stack.getDamageValue() <= damage;
+        return stack.isDamageableItem() && stack.getMaxDamage() - stack.getDamageValue() <= damagePerBlock(stack);
+    }
+
+    /** 1.20.1 has no tool component: vanilla swords and tridents lose 2 per block, everything else 1. */
+    public static int damagePerBlock(ItemStack stack) {
+        return stack.getItem() instanceof SwordItem || stack.getItem() instanceof TridentItem ? 2 : 1;
     }
 
     /**

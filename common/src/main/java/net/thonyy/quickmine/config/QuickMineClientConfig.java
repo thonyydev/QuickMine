@@ -1,5 +1,6 @@
 package net.thonyy.quickmine.config;
 
+import net.minecraft.util.Mth;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import dev.architectury.platform.Platform;
@@ -36,7 +37,7 @@ public final class QuickMineClientConfig {
                 if (loaded == null) {
                     throw new IllegalArgumentException("Empty client configuration");
                 }
-                loaded.outlineOpacity = Math.clamp(loaded.outlineOpacity, 20, 100);
+                loaded.outlineOpacity = Mth.clamp(loaded.outlineOpacity, 20, 100);
                 settings = loaded;
             }
         } catch (Exception e) {

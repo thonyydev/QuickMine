@@ -5,10 +5,9 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.ShapeRenderer;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -52,7 +51,7 @@ public final class QuickMineOutlineRenderer {
     }
 
     public static void render(PoseStack poses, MultiBufferSource buffers, Camera camera,
-                              BlockPos target, boolean translucentPass) {
+                              BlockPos target) {
         Minecraft client = Minecraft.getInstance();
         if (!QuickMineClientConfig.showOutline() && !QuickMineClientConfig.showPreviewCount()) {
             return;
@@ -74,8 +73,8 @@ public final class QuickMineOutlineRenderer {
             return;
         }
         var targetState = level.getBlockState(target);
-        if (targetState.isAir()
-                || ItemBlockRenderTypes.getChunkRenderType(targetState).sortOnUpload() != translucentPass) {
+        // 1.20.1 draws block outlines in a single pass.
+        if (targetState.isAir()) {
             return;
         }
 
@@ -123,20 +122,18 @@ public final class QuickMineOutlineRenderer {
             return;
         }
         Vec3 eye = camera.getPosition();
-        boolean highContrast = client.options.highContrastBlockOutline().get();
-        if (highContrast) {
-            draw(outlines, poses, buffers.getBuffer(RenderType.secondaryBlockOutline()), eye, 0xFF000000);
-        }
-        draw(outlines, poses, buffers.getBuffer(RenderType.lines()), eye,
-                QuickMineClientConfig.outlineColor(highContrast));
+        // 1.20.1 has no high-contrast block outline option.
+        draw(outlines, poses, buffers.getBuffer(RenderType.lines()), eye, QuickMineClientConfig.outlineColor(false));
         // The vanilla render pass owns buffer flushing, depth state and camera matrices.
     }
 
     private static void draw(List<Outline> outlines, PoseStack poses, VertexConsumer vertices, Vec3 eye, int color) {
         for (Outline outline : outlines) {
             BlockPos pos = outline.pos();
-            ShapeRenderer.renderShape(poses, vertices, outline.shape(),
-                    pos.getX() - eye.x, pos.getY() - eye.y, pos.getZ() - eye.z, color);
+            LevelRenderer.renderVoxelShape(poses, vertices, outline.shape(),
+                    pos.getX() - eye.x, pos.getY() - eye.y, pos.getZ() - eye.z,
+                    (color >> 16 & 0xFF) / 255F, (color >> 8 & 0xFF) / 255F, (color & 0xFF) / 255F,
+                    (color >>> 24) / 255F, false);
         }
     }
 

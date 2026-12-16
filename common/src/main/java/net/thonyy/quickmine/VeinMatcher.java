@@ -13,7 +13,7 @@ public final class VeinMatcher {
 
     /**
      * Same block always matches. With variants enabled, blocks that share a per-material group tag
-     * also match: iron_ore + deepslate_iron_ore ({@code minecraft:iron_ores}, {@code c:ores/iron}),
+     * also match: iron_ore + deepslate_iron_ore ({@code minecraft:iron_ores}, {@code forge:ores/iron}, {@code c:iron_ores}),
      * oak_log + oak_wood ({@code minecraft:oak_logs}).
      */
     public static Predicate<BlockState> forTarget(BlockState target, boolean matchVariants) {
@@ -42,7 +42,9 @@ public final class VeinMatcher {
     static boolean isVariantTag(ResourceLocation tag) {
         String path = tag.getPath();
         return switch (tag.getNamespace()) {
-            case "c" -> path.startsWith("ores/") && path.length() > "ores/".length();
+            // 1.20.1 conventions: Forge uses forge:ores/iron, Fabric uses c:iron_ores.
+            case "forge" -> path.startsWith("ores/") && path.length() > "ores/".length();
+            case "c" -> path.endsWith("_ores");
             // overworld_natural_logs spans every tree species, so it is not a variant group.
             case "minecraft" -> (path.endsWith("_ores") || path.endsWith("_logs") || path.endsWith("_stems"))
                     && !path.equals("overworld_natural_logs");

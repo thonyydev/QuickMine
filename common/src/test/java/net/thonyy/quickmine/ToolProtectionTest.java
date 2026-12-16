@@ -2,15 +2,11 @@ package net.thonyy.quickmine;
 
 import net.minecraft.SharedConstants;
 import net.minecraft.server.Bootstrap;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.block.Blocks;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ToolProtectionTest {
@@ -35,20 +31,16 @@ class ToolProtectionTest {
     @Test void unbreakableToolsAreNotBlocked() {
         ItemStack pickaxe = new ItemStack(Items.IRON_PICKAXE);
         pickaxe.setDamageValue(pickaxe.getMaxDamage() - 1);
-        pickaxe.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+        pickaxe.getOrCreateTag().putBoolean("Unbreakable", true);
         assertFalse(ToolProtection.wouldBreak(pickaxe));
     }
 
-    @Test void respectsCustomDamagePerBlock() {
-        ItemStack pickaxe = new ItemStack(Items.IRON_PICKAXE);
-        pickaxe.set(DataComponents.TOOL, new Tool(List.of(), 1.0F, 3, true));
-        pickaxe.setDamageValue(pickaxe.getMaxDamage() - 3);
-        assertTrue(ToolProtection.wouldBreak(pickaxe));
-        pickaxe.setDamageValue(pickaxe.getMaxDamage() - 4);
-        assertFalse(ToolProtection.wouldBreak(pickaxe));
-        pickaxe.set(DataComponents.TOOL, new Tool(List.of(), 1.0F, 0, true));
-        pickaxe.setDamageValue(pickaxe.getMaxDamage() - 1);
-        assertFalse(ToolProtection.wouldBreak(pickaxe));
+    @Test void swordsKeepTwoUsesBecauseTheyLoseTwoPerBlock() {
+        ItemStack sword = new ItemStack(Items.IRON_SWORD);
+        sword.setDamageValue(sword.getMaxDamage() - 2);
+        assertTrue(ToolProtection.wouldBreak(sword));
+        sword.setDamageValue(sword.getMaxDamage() - 3);
+        assertFalse(ToolProtection.wouldBreak(sword));
     }
 
     @Test void bareHandIsNeverTheCorrectToolForAVein() {
