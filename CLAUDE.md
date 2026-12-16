@@ -16,7 +16,7 @@ Use o Gradle wrapper (no PowerShell do Windows: `.\gradlew.bat`). O Gradle preci
 - Todos os testes: `./gradlew :common:test` (JUnit 5; os testes existem apenas em `common`)
 - Uma classe de teste: `./gradlew :common:test --tests net.thonyy.quickmine.QuickMineScannerTest`
 - Um método de teste: `./gradlew :common:test --tests "net.thonyy.quickmine.QuickMineScannerTest.nomeDoMetodo"`
-- Publicar no CurseForge e no Modrinth: `./gradlew publishMods` (Mod Publish Plugin, configurado no `build.gradle` da raiz). Usa `curseforge_id`, `modrinth_id` e `release_type` do `gradle.properties`, as notas do `CHANGELOG.md` e os tokens `CURSEFORGE_TOKEN`/`MODRINTH_TOKEN` (variáveis de ambiente ou o arquivo `.env` da raiz, que não deve ser compartilhado); sem os dois tokens faz só um dry run em `build/publishMods`. Roda `:common:test` antes.
+- Publicar no CurseForge e no Modrinth: `./gradlew publishMods` (Mod Publish Plugin, configurado no `build.gradle` da raiz). Usa `curseforge_id`, `modrinth_id` e `release_type` do `gradle.properties`, as notas do `CHANGELOG.md` e os tokens `CURSEFORGE_TOKEN`/`MODRINTH_TOKEN` (variáveis de ambiente ou o arquivo `.env` da raiz, que não deve ser compartilhado); o Modrinth só entra com `modrinth_id` e `MODRINTH_TOKEN` preenchidos, e sem `CURSEFORGE_TOKEN` tudo vira dry run em `build/publishMods`. Roda `:common:test` antes.
 
 Não há ferramentas de lint/formatação configuradas.
 

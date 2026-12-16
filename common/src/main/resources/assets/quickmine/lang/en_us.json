@@ -50,5 +50,13 @@
   "command.quickmine.reload.success": "QuickMine Settings Reloaded.",
   "command.quickmine.reload.failed": "Could Not Reload quickmine.json; the Previous Settings Were Kept. Check the Server Log.",
   "command.quickmine.status.all_blocks": "All",
-  "command.quickmine.status": "QuickMine: Up to %s Blocks | Protect Tool: %s | Require Correct Tool: %s | Variants: %s | Tree Felling: %s | XP to Player: %s | Drops to Inventory: %s | Hunger per Block: %s | Allowed Blocks: %s"
+  "command.quickmine.status.max_blocks": "Max Blocks: %s",
+  "command.quickmine.status.protect_tool": "Protect Tool: %s",
+  "command.quickmine.status.require_tool": "Require Correct Tool: %s",
+  "command.quickmine.status.variants": "Mine Variants Together: %s",
+  "command.quickmine.status.trees": "Tree Felling: %s",
+  "command.quickmine.status.xp": "XP to Player: %s",
+  "command.quickmine.status.inventory": "Drops to Inventory: %s",
+  "command.quickmine.status.hunger": "Hunger per Block: %s",
+  "command.quickmine.status.allowed_blocks": "Allowed Blocks: %s"
 }

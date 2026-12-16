@@ -7,20 +7,19 @@ plugins {
 
 // .\gradlew.bat publishMods uploads both loaders to CurseForge and Modrinth.
 // Tokens come from environment variables or a .env file next to this one (KEY=value, no quotes).
-// Modrinth is skipped while modrinth_id is empty. A missing token for a used site means a dry run
-// (files go to build/publishMods, nothing is sent).
+// Modrinth is skipped unless both modrinth_id and MODRINTH_TOKEN are set. Without CURSEFORGE_TOKEN
+// everything is a dry run (files go to build/publishMods, nothing is sent).
 def dotEnv = new Properties()
 if (file('.env').exists()) file('.env').withInputStream { dotEnv.load(it) }
 def secret = { String key ->
     providers.environmentVariable(key).orElse(providers.provider { dotEnv.getProperty(key)?.trim() ?: null })
 }
-def useModrinth = !rootProject.modrinth_id.isBlank()
+def useModrinth = !rootProject.modrinth_id.isBlank() && secret('MODRINTH_TOKEN').getOrNull() != null
 
 publishMods {
     changelog = providers.fileContents(layout.projectDirectory.file('CHANGELOG.md')).asText
     type = [release: STABLE, beta: BETA, alpha: ALPHA][rootProject.release_type]
     dryRun = secret('CURSEFORGE_TOKEN').getOrNull() == null
-            || (useModrinth && secret('MODRINTH_TOKEN').getOrNull() == null)
 
     def cf = curseforgeOptions {
         accessToken = secret('CURSEFORGE_TOKEN')

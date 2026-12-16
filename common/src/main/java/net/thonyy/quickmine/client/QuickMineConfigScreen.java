@@ -32,7 +32,7 @@ public final class QuickMineConfigScreen extends Screen {
 
     @Override
     protected void init() {
-        top = Math.max(6, (height - 222) / 2);
+        top = Math.max(6, (height - 252) / 2);
         contentWidth = Math.min(340, width - 24);
         int left = (width - contentWidth) / 2;
         serverControlled = isServerControlled(minecraft);
@@ -69,20 +69,20 @@ public final class QuickMineConfigScreen extends Screen {
         allowedBlocksField.active = !serverControlled;
         addRenderableWidget(allowedBlocksField);
 
-        int gap = 4;
-        int buttonWidth = Math.min(82, (contentWidth - gap * 3) / 4);
-        int buttonLeft = (width - buttonWidth * 4 - gap * 3) / 2;
-        int step = buttonWidth + gap;
+        // Sub-screens on one row, Save/Cancel on the bottom row, as in vanilla option screens.
+        int buttonWidth = Math.min(100, (contentWidth - 5) / 2);
+        int firstColumn = width / 2 - buttonWidth - 2;
+        int secondColumn = width / 2 + 3;
         addRenderableWidget(Button.builder(Component.translatable("screen.quickmine.visual.button"),
                 button -> minecraft.setScreen(new QuickMineVisualConfigScreen(this)))
-                .bounds(buttonLeft, top + 202, buttonWidth, 20).build());
+                .bounds(firstColumn, top + 202, buttonWidth, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("screen.quickmine.advanced.button"),
                 button -> minecraft.setScreen(new QuickMineAdvancedConfigScreen(this, draft, serverControlled)))
-                .bounds(buttonLeft + step, top + 202, buttonWidth, 20).build());
+                .bounds(secondColumn, top + 202, buttonWidth, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("screen.quickmine.config.save"), button -> saveConfig())
-                .bounds(buttonLeft + step * 2, top + 202, buttonWidth, 20).build());
+                .bounds(firstColumn, top + 232, buttonWidth, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), button -> onClose())
-                .bounds(buttonLeft + step * 3, top + 202, buttonWidth, 20).build());
+                .bounds(secondColumn, top + 232, buttonWidth, 20).build());
     }
 
     static boolean isServerControlled(Minecraft minecraft) {

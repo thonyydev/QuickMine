@@ -50,5 +50,13 @@
   "command.quickmine.reload.success": "Configurações do QuickMine Recarregadas.",
   "command.quickmine.reload.failed": "Não Foi Possível Recarregar o quickmine.json; as Opções Anteriores Foram Mantidas. Veja o Log do Servidor.",
   "command.quickmine.status.all_blocks": "Todos",
-  "command.quickmine.status": "QuickMine: Até %s Blocos | Proteger Ferramenta: %s | Exigir Ferramenta Certa: %s | Variantes: %s | Derrubar Árvores: %s | XP para o Jogador: %s | Drops no Inventário: %s | Fome por Bloco: %s | Blocos Permitidos: %s"
+  "command.quickmine.status.max_blocks": "Máximo de Blocos: %s",
+  "command.quickmine.status.protect_tool": "Proteger Ferramenta: %s",
+  "command.quickmine.status.require_tool": "Exigir Ferramenta Certa: %s",
+  "command.quickmine.status.variants": "Minerar Variantes Juntas: %s",
+  "command.quickmine.status.trees": "Derrubar Árvores: %s",
+  "command.quickmine.status.xp": "XP para o Jogador: %s",
+  "command.quickmine.status.inventory": "Drops no Inventário: %s",
+  "command.quickmine.status.hunger": "Fome por Bloco: %s",
+  "command.quickmine.status.allowed_blocks": "Blocos Permitidos: %s"
 }

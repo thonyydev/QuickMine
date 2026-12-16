@@ -46,22 +46,25 @@ public final class QuickMineCommands {
     private static int status(CommandContext<CommandSourceStack> context) {
         List<String> allowed = QuickMineConfig.getAllowedBlocks();
         Component blocks = allowed.isEmpty()
-                ? Component.translatableWithFallback("command.quickmine.status.all_blocks", "all")
+                ? Component.translatableWithFallback("command.quickmine.status.all_blocks", "All")
                 : Component.literal(String.join(", ", allowed));
-        context.getSource().sendSuccess(() -> Component.translatableWithFallback("command.quickmine.status",
-                "QuickMine: up to %s blocks | protect tool: %s | require correct tool: %s | variants: %s"
-                        + " | tree felling: %s | XP to player: %s | drops to inventory: %s"
-                        + " | hunger per block: %s | allowed blocks: %s",
-                QuickMineConfig.getMaxBlocks(),
-                onOff(QuickMineConfig.isProtectTool()),
-                onOff(QuickMineConfig.isRequireCorrectTool()),
-                onOff(QuickMineConfig.isMatchVariants()),
-                onOff(QuickMineConfig.isFellTrees()),
-                onOff(QuickMineConfig.isCollectXp()),
-                onOff(QuickMineConfig.isDropsToInventory()),
-                QuickMineConfig.getExhaustionPerBlock(),
-                blocks), false);
+        CommandSourceStack source = context.getSource();
+        source.sendSuccess(() -> Component.literal("QuickMine:"), false);
+        line(source, "max_blocks", "Max Blocks: %s", QuickMineConfig.getMaxBlocks());
+        line(source, "protect_tool", "Protect Tool: %s", onOff(QuickMineConfig.isProtectTool()));
+        line(source, "require_tool", "Require Correct Tool: %s", onOff(QuickMineConfig.isRequireCorrectTool()));
+        line(source, "variants", "Mine Variants Together: %s", onOff(QuickMineConfig.isMatchVariants()));
+        line(source, "trees", "Tree Felling: %s", onOff(QuickMineConfig.isFellTrees()));
+        line(source, "xp", "XP to Player: %s", onOff(QuickMineConfig.isCollectXp()));
+        line(source, "inventory", "Drops to Inventory: %s", onOff(QuickMineConfig.isDropsToInventory()));
+        line(source, "hunger", "Hunger per Block: %s", QuickMineConfig.getExhaustionPerBlock());
+        line(source, "allowed_blocks", "Allowed Blocks: %s", blocks);
         return 1;
+    }
+
+    private static void line(CommandSourceStack source, String key, String fallback, Object value) {
+        source.sendSuccess(() -> Component.literal(" ")
+                .append(Component.translatableWithFallback("command.quickmine.status." + key, fallback, value)), false);
     }
 
     private static Component onOff(boolean value) {
