@@ -3,6 +3,8 @@
   "key.quickmine.config": "Abrir Configurações do QuickMine",
   "message.quickmine.preview.one": "QuickMine: Prévia de %s Bloco",
   "message.quickmine.preview.many": "QuickMine: Prévia de %s Blocos",
+  "message.quickmine.count.one": "QuickMine: %s Bloco",
+  "message.quickmine.count.many": "QuickMine: %s Blocos",
   "screen.quickmine.visual.button": "Visual",
   "screen.quickmine.visual.title": "Visual do QuickMine",
   "screen.quickmine.visual.outline": "Contorno dos Blocos: %s",
