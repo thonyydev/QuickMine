@@ -26,10 +26,10 @@
   ],
   "depends": {
     "fabricloader": ">=0.16.14",
-    "minecraft": ">=1.21.8 <1.21.9",
+    "minecraft": ">=1.21.10 <1.21.11",
     "java": ">=21",
-    "architectury": ">=17.0.8",
-    "fabric-api": "*"
+    "architectury": ">=18.0.8",
+    "fabric-api": ">=0.137.0"
   },
   "suggests": {
     "another-mod": "*"

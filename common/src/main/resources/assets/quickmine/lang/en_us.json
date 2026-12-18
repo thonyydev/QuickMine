@@ -13,7 +13,7 @@
   "screen.quickmine.visual.opacity.description": "Click to Cycle from 20% to 100%. Minecraft's High Contrast Mode Keeps 100% for Readability.",
   "screen.quickmine.visual.count.description": "Shows the Number of Previewed Blocks, Even with Outlines Hidden. Does Not Assume Random Durability Savings or Predict Cancellations by Other Mods.",
   "screen.quickmine.visual.description": "Local Settings. Set a Shortcut to Open QuickMine in Options > Controls > Key Binds > QuickMine.",
-  "key.categories.quickmine": "QuickMine",
+  "key.category.quickmine.main": "QuickMine",
   "message.quickmine.enabled": "QuickMine Enabled",
   "message.quickmine.disabled": "QuickMine Disabled",
   "message.quickmine.blocks_mined": "QuickMine: %s Blocks Mined",

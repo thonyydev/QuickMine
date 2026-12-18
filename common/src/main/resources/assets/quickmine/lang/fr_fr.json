@@ -13,7 +13,7 @@
   "screen.quickmine.visual.opacity.description": "Cliquez pour passer de 20 % à 100 %. Le mode contraste élevé de Minecraft garde 100 % pour la lisibilité.",
   "screen.quickmine.visual.count.description": "Affiche le nombre de blocs dans l'aperçu, même avec le contour masqué. Ne tient pas compte des économies aléatoires de durabilité et ne prévoit pas les annulations par d'autres mods.",
   "screen.quickmine.visual.description": "Paramètres locaux. Définissez un raccourci pour ouvrir QuickMine dans Options > Commandes > Assignation des touches > QuickMine.",
-  "key.categories.quickmine": "QuickMine",
+  "key.category.quickmine.main": "QuickMine",
   "message.quickmine.enabled": "QuickMine activé",
   "message.quickmine.disabled": "QuickMine désactivé",
   "message.quickmine.blocks_mined": "QuickMine : %s blocs minés",

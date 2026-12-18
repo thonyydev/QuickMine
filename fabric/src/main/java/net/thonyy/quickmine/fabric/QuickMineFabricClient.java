@@ -2,10 +2,12 @@ package net.thonyy.quickmine.fabric;
 
 import dev.architectury.registry.client.keymappings.KeyMappingRegistry;
 import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.KeyMapping;
 import net.thonyy.quickmine.client.KeyBindings;
 import net.thonyy.quickmine.client.QuickMineClient;
 import net.thonyy.quickmine.client.QuickMineOutlineRenderer;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
+import net.minecraft.client.Minecraft;
 
 public final class QuickMineFabricClient
         implements ClientModInitializer {
@@ -13,16 +15,18 @@ public final class QuickMineFabricClient
     @Override
     public void onInitializeClient() {
 
+        KeyMapping.Category.register(KeyBindings.CATEGORY.id());
         KeyMappingRegistry.register(
                 KeyBindings.QUICKMINE_KEY
         );
 
         QuickMineClient.init();
         KeyMappingRegistry.register(KeyBindings.CONFIG_KEY);
-        WorldRenderEvents.START.register(context -> QuickMineOutlineRenderer.beginFrame());
-        WorldRenderEvents.BLOCK_OUTLINE.register((context, outline) -> {
-            QuickMineOutlineRenderer.render(context.matrixStack(), context.consumers(), context.camera(),
-                    outline.blockPos(), context.translucentBlockOutline());
+        WorldRenderEvents.START_MAIN.register(context -> QuickMineOutlineRenderer.beginFrame());
+        // Fires once per frame, in the render pass (solid or translucent) that draws the target's outline.
+        WorldRenderEvents.BEFORE_BLOCK_OUTLINE.register((context, outline) -> {
+            QuickMineOutlineRenderer.render(context.matrices(), context.consumers(),
+                    Minecraft.getInstance().gameRenderer.getMainCamera(), outline.pos(), outline.isTranslucent());
             return true;
         });
     }

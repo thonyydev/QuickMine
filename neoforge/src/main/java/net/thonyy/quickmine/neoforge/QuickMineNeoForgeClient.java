@@ -8,12 +8,22 @@ import net.thonyy.quickmine.client.KeyBindings;
 import net.thonyy.quickmine.client.QuickMineClient;
 import net.thonyy.quickmine.client.QuickMineConfigScreen;
 import net.thonyy.quickmine.client.QuickMineOutlineRenderer;
-import net.neoforged.neoforge.client.event.RenderHighlightEvent;
+import net.minecraft.client.Minecraft;
+import net.neoforged.neoforge.client.CustomBlockOutlineRenderer;
+import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 public final class QuickMineNeoForgeClient {
+
+    // NeoForge calls custom outline renderers in both render passes; the shared renderer only draws in the
+    // pass that matches the target block. Returning false keeps the vanilla outline of the target itself.
+    private static final CustomBlockOutlineRenderer OUTLINE = (outline, buffers, poses, translucentPass, level) -> {
+        QuickMineOutlineRenderer.render(poses, buffers, Minecraft.getInstance().gameRenderer.getMainCamera(),
+                outline.pos(), translucentPass);
+        return false;
+    };
 
     public static void register(IEventBus modEventBus, ModContainer modContainer) {
         // Keep Screen references out of the entrypoint loaded on dedicated servers.
@@ -35,6 +45,7 @@ public final class QuickMineNeoForgeClient {
     private static void registerKeyMappings(
             RegisterKeyMappingsEvent event
     ) {
+        event.registerCategory(KeyBindings.CATEGORY);
         event.register(
                 KeyBindings.QUICKMINE_KEY
         );
@@ -49,9 +60,8 @@ public final class QuickMineNeoForgeClient {
         );
     }
 
-    private static void renderOutline(RenderHighlightEvent.Block event) {
-        QuickMineOutlineRenderer.render(event.getPoseStack(), event.getMultiBufferSource(), event.getCamera(),
-                event.getTarget().getBlockPos(), event.isForTranslucentBlocks());
+    private static void renderOutline(ExtractBlockOutlineRenderStateEvent event) {
+        event.addCustomRenderer(OUTLINE);
     }
 
     private QuickMineNeoForgeClient() {

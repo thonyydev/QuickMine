@@ -13,7 +13,7 @@
   "screen.quickmine.visual.opacity.description": "Klicken, um zwischen 20% und 100% zu wechseln. Der Modus „Hoher Kontrast“ von Minecraft behält 100% für bessere Lesbarkeit bei.",
   "screen.quickmine.visual.count.description": "Zeigt die Anzahl der Blöcke in der Vorschau, auch bei ausgeblendeten Umrissen. Berücksichtigt keine zufällige Haltbarkeitsersparnis und sagt keine Abbrüche durch andere Mods voraus.",
   "screen.quickmine.visual.description": "Lokale Einstellungen. Lege unter Optionen > Steuerung > Tastenbelegung > QuickMine eine Taste zum Öffnen von QuickMine fest.",
-  "key.categories.quickmine": "QuickMine",
+  "key.category.quickmine.main": "QuickMine",
   "message.quickmine.enabled": "QuickMine aktiviert",
   "message.quickmine.disabled": "QuickMine deaktiviert",
   "message.quickmine.blocks_mined": "QuickMine: %s Blöcke abgebaut",

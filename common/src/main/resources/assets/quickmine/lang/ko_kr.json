@@ -13,7 +13,7 @@
   "screen.quickmine.visual.opacity.description": "클릭하여 20%에서 100%까지 전환합니다. Minecraft의 고대비 모드에서는 가독성을 위해 100%로 유지됩니다.",
   "screen.quickmine.visual.count.description": "윤곽선을 숨겨도 미리보기 중인 블록 수를 표시합니다. 무작위 내구도 절약은 반영하지 않으며 다른 모드에 의한 취소도 예측하지 않습니다.",
   "screen.quickmine.visual.description": "로컬 설정입니다. 옵션 > 조작 > 키 설정 > QuickMine에서 QuickMine을 여는 단축키를 지정하세요.",
-  "key.categories.quickmine": "QuickMine",
+  "key.category.quickmine.main": "QuickMine",
   "message.quickmine.enabled": "QuickMine 활성화됨",
   "message.quickmine.disabled": "QuickMine 비활성화됨",
   "message.quickmine.blocks_mined": "QuickMine: 블록 %s개 채굴",

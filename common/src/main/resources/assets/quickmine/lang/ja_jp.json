@@ -13,7 +13,7 @@
   "screen.quickmine.visual.opacity.description": "クリックで 20% から 100% まで切り替えます。 Minecraft のハイコントラストモードでは読みやすさのため 100% のままになります。",
   "screen.quickmine.visual.count.description": "輪郭を非表示にしていても、プレビュー中のブロック数を表示します。ランダムな耐久値の節約は考慮せず、他の MOD によるキャンセルも予測しません。",
   "screen.quickmine.visual.description": "ローカル設定です。QuickMine を開くキーは 設定 > 操作設定 > キー割り当て > QuickMine で設定できます。",
-  "key.categories.quickmine": "QuickMine",
+  "key.category.quickmine.main": "QuickMine",
   "message.quickmine.enabled": "QuickMine 有効",
   "message.quickmine.disabled": "QuickMine 無効",
   "message.quickmine.blocks_mined": "QuickMine：%s ブロックを採掘",

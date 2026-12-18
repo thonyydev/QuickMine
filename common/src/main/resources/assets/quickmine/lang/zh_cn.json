@@ -13,7 +13,7 @@
   "screen.quickmine.visual.opacity.description": "点击在 20% 到 100% 之间切换。 Minecraft 的高对比度模式会保持 100% 以便阅读。",
   "screen.quickmine.visual.count.description": "显示预览中的方块数量，即使轮廓已隐藏。不考虑随机的耐久节省，也无法预测其他模组的取消。",
   "screen.quickmine.visual.description": "本地设置。可在 选项 > 控制 > 按键绑定 > QuickMine 中设置打开 QuickMine 的快捷键。",
-  "key.categories.quickmine": "QuickMine",
+  "key.category.quickmine.main": "QuickMine",
   "message.quickmine.enabled": "QuickMine 已启用",
   "message.quickmine.disabled": "QuickMine 已禁用",
   "message.quickmine.blocks_mined": "QuickMine：已挖掘 %s 个方块",

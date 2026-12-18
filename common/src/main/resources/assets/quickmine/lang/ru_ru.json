@@ -13,7 +13,7 @@
   "screen.quickmine.visual.opacity.description": "Нажмите, чтобы переключать от 20% до 100%. Режим высокой контрастности Minecraft оставляет 100% для читаемости.",
   "screen.quickmine.visual.count.description": "Показывает число блоков в предпросмотре, даже если контуры скрыты. Не учитывает случайную экономию прочности и не предсказывает отмену другими модами.",
   "screen.quickmine.visual.description": "Локальные настройки. Назначьте клавишу для открытия QuickMine в разделе Настройки > Управление > Назначение клавиш > QuickMine.",
-  "key.categories.quickmine": "QuickMine",
+  "key.category.quickmine.main": "QuickMine",
   "message.quickmine.enabled": "QuickMine включён",
   "message.quickmine.disabled": "QuickMine выключен",
   "message.quickmine.blocks_mined": "QuickMine: добыто блоков: %s",
