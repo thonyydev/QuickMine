@@ -41,7 +41,7 @@ publishMods {
         target.file(project(":$id"))
         target.modLoaders.add(id)
         target.version = "${project.version}-$id"
-        target.displayName = "${rootProject.mod_name} ${rootProject.mod_version} ($name)"
+        target.displayName = "${rootProject.mod_name} ${rootProject.mod_version} ($name ${rootProject.minecraft_version})"
         // Declared here, not in the shared options: a destination's own requires() replaces inherited ones.
         target.requires('architectury-api')
         if (id == 'fabric') {
