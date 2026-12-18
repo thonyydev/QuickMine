@@ -10,7 +10,7 @@
   "screen.quickmine.visual.outline": "Contorno dos Blocos: %s",
   "screen.quickmine.visual.count": "Contador da Prévia: %s",
   "screen.quickmine.visual.opacity": "Opacidade do Contorno: %s%%",
-  "screen.quickmine.visual.opacity.description": "Clique para Alternar entre 20% e 100%. O Modo de Alto Contraste do Minecraft Mantém 100% para Facilitar a Leitura.",
+  "screen.quickmine.visual.opacity.description": "Clique para Alternar entre 20% e 100%.",
   "screen.quickmine.visual.count.description": "Mostra Quantos Blocos Estão na Prévia, Mesmo com o Contorno Oculto. Não Conta com a Economia Aleatória de Durabilidade e Não Prevê Cancelamentos por Outros Mods.",
   "screen.quickmine.visual.description": "Opções Locais. Configure o Atalho para Abrir o QuickMine em Opções > Controles > Teclas > QuickMine.",
   "key.categories.quickmine": "QuickMine",

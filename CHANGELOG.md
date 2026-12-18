@@ -2,7 +2,7 @@
 
 This version brings everything from QuickMine 0.5.0 (1.21.8) to 1.20.1, for Forge and Fabric.
 
-- Live outline preview of the vein, with a block counter.
+- Live outline preview of the vein, with a block counter (still shown as a plain count when outlines are hidden).
 - Hold or toggle activation, and a key to open the settings.
 - Tool protection: the vein stops before your tool breaks.
 - Ore variants are mined together (e.g. iron ore and deepslate iron ore), using ore tags, so modded ores work too.
@@ -15,3 +15,4 @@ This version brings everything from QuickMine 0.5.0 (1.21.8) to 1.20.1, for Forg
 - Commands: `/quickmine status` and `/quickmine reload` (operators).
 - In-game settings screens: main, Advanced and Visual.
 - Veins never break blocks inside spawn protection or past the world border.
+- Translations: English, Portuguese (Brazil), Spanish, French, German, Russian, Chinese (Simplified), Japanese and Korean.
