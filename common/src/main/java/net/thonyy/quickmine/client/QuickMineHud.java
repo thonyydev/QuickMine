@@ -27,8 +27,9 @@ public final class QuickMineHud {
             if (QuickMineClientConfig.showPreviewCount() && previewCount > 0 && KeyBindings.isActive()
                     && minecraft.screen == null && minecraft.isWindowActive()
                     && minecraft.player.isAlive() && !minecraft.player.isSpectator()) {
-                Component preview = Component.translatable(previewCount == 1
-                        ? "message.quickmine.preview.one" : "message.quickmine.preview.many", previewCount);
+                // Without outlines there is nothing to preview on screen, so show only the block count.
+                String key = QuickMineClientConfig.showOutline() ? "message.quickmine.preview." : "message.quickmine.count.";
+                Component preview = Component.translatable(key + (previewCount == 1 ? "one" : "many"), previewCount);
                 graphics.drawString(minecraft.font, preview,
                         (minecraft.getWindow().getGuiScaledWidth() - minecraft.font.width(preview)) / 2,
                         minecraft.getWindow().getGuiScaledHeight() - 115, 0xFFFFFFFF, true);

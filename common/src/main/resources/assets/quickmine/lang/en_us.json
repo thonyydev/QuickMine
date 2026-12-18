@@ -3,6 +3,8 @@
   "key.quickmine.config": "Open QuickMine Settings",
   "message.quickmine.preview.one": "QuickMine: Preview of %s Block",
   "message.quickmine.preview.many": "QuickMine: Preview of %s Blocks",
+  "message.quickmine.count.one": "QuickMine: %s Block",
+  "message.quickmine.count.many": "QuickMine: %s Blocks",
   "screen.quickmine.visual.button": "Visual",
   "screen.quickmine.visual.title": "QuickMine Visual Settings",
   "screen.quickmine.visual.outline": "Block Outlines: %s",
