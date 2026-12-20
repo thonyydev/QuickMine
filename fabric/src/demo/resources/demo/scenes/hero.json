@@ -1,6 +1,6 @@
 {
   "name": "hero",
-  "duration": 75,
+  "duration": 90,
   "hud": [],
   "hand": true,
   "player": {"x": 0.5, "y": -63, "z": -1.0},
@@ -27,12 +27,12 @@
   ],
   "script": [
     {"tick": 20, "press": "quickmine"},
-    {"tick": 40, "press": "attack"},
-    {"tick": 50, "release": "attack"},
-    {"tick": 52, "release": "quickmine"}
+    {"tick": 50, "press": "attack"},
+    {"tick": 60, "release": "attack"},
+    {"tick": 62, "release": "quickmine"}
   ],
   "captions": [
-    {"from": 18, "to": 40, "text": "Hold V"},
-    {"from": 48, "to": 75, "text": "Whole vein mined"}
+    {"from": 18, "to": 50, "text": "Hold V"},
+    {"from": 56, "to": 90, "text": "Whole vein mined"}
   ]
 }

@@ -11,8 +11,8 @@ import java.util.Set;
 
 /**
  * Hides vanilla HUD parts during the demo without {@code options.hideGui} (which would also hide
- * the QuickMine preview). Parts are grouped as "crosshair", "hotbar" and "bars"; chat, action bar
- * messages, titles, effects and the rest are always hidden.
+ * the QuickMine preview). Parts are grouped as "crosshair", "hotbar", "bars" and "actionbar";
+ * chat, titles, effects and the rest are always hidden.
  */
 final class DemoHud {
     private static final Set<String> BARS = Set.of("ARMOR_BAR", "HEALTH_BAR", "FOOD_BAR", "AIR_BAR",
@@ -28,6 +28,7 @@ final class DemoHud {
             String group = switch (field.getName()) {
                 case "CROSSHAIR" -> "crosshair";
                 case "HOTBAR" -> "hotbar";
+                case "OVERLAY_MESSAGE" -> "actionbar";
                 default -> BARS.contains(field.getName()) ? "bars" : "hidden";
             };
             try {

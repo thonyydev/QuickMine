@@ -1,6 +1,7 @@
 {
   "name": "preview",
-  "duration": 80,
+  "duration": 60,
+  "gifWidth": 640,
   "hud": ["quickmine"],
   "hand": true,
   "player": {"x": 0.5, "y": -63, "z": 0.5},
@@ -8,7 +9,6 @@
     "fill -6 -63 3 6 -57 5 minecraft:stone",
     "setblock -3 -61 3 minecraft:andesite",
     "setblock -2 -58 3 minecraft:diorite",
-    "setblock 3 -62 3 minecraft:granite",
     "setblock 4 -59 3 minecraft:andesite",
     "setblock 0 -59 3 minecraft:iron_ore",
     "setblock 1 -59 3 minecraft:iron_ore",
@@ -28,13 +28,13 @@
     "setblock 2 -60 4 minecraft:iron_ore"
   ],
   "camera": [
-    {"tick": 0, "yaw": -6, "pitch": -18},
-    {"tick": 80, "yaw": 6, "pitch": -18}
+    {"tick": 0, "yaw": -5, "pitch": -18},
+    {"tick": 60, "yaw": 5, "pitch": -18}
   ],
   "script": [
-    {"tick": 12, "press": "quickmine"}
+    {"tick": 10, "press": "quickmine"}
   ],
   "captions": [
-    {"from": 14, "to": 80, "text": "Preview"}
+    {"from": 12, "to": 60, "text": "Preview"}
   ]
 }

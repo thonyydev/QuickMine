@@ -1,9 +1,9 @@
 {
   "name": "durability",
-  "duration": 80,
-  "hud": ["crosshair", "hotbar", "bars", "quickmine"],
+  "duration": 125,
+  "hud": ["crosshair", "hotbar", "bars", "actionbar", "quickmine"],
   "hand": true,
-  "tool": "minecraft:netherite_pickaxe[max_damage=32,damage=20,enchantments={\"minecraft:efficiency\":5}]",
+  "tool": "minecraft:netherite_pickaxe[max_damage=24,damage=12,enchantments={\"minecraft:efficiency\":5}]",
   "player": {"x": 0.5, "y": -63, "z": -1.0},
   "setup": [
     "fill -6 -63 3 6 -57 5 minecraft:stone",
@@ -35,7 +35,8 @@
     {"tick": 47, "release": "quickmine"}
   ],
   "captions": [
-    {"from": 0, "to": 35, "text": "Almost broken pickaxe"},
-    {"from": 42, "to": 80, "text": "Tool Protection stops before it breaks"}
-  ]
+    {"from": 0, "to": 35, "text": "Almost broken pickaxe", "top": true},
+    {"from": 39, "to": 125, "text": "Stops before your tool breaks", "top": true}
+  ],
+  "zoom": {"from": 85, "x": 360, "y": 540, "w": 320, "h": 180}
 }

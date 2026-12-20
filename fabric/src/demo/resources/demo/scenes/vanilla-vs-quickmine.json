@@ -4,6 +4,7 @@
   "hud": [],
   "hand": true,
   "variants": ["vanilla", "quickmine"],
+  "sideBySideCrop": 640,
   "player": {"x": 0.5, "y": -63, "z": -1.0},
   "setup": [
     "fill -6 -63 3 6 -57 5 minecraft:stone",
@@ -16,7 +17,8 @@
     "setblock 1 -60 3 minecraft:iron_ore",
     "setblock 0 -61 3 minecraft:iron_ore",
     "setblock 1 -61 3 minecraft:iron_ore",
-    "setblock 2 -61 3 minecraft:iron_ore",
+    "setblock -1 -61 3 minecraft:iron_ore",
+    "setblock 0 -62 3 minecraft:iron_ore",
     "setblock 0 -61 4 minecraft:iron_ore",
     "setblock 1 -60 4 minecraft:iron_ore"
   ],

@@ -418,7 +418,7 @@ public final class DemoDirector {
         Options options = minecraft.options;
         options.fov().set(70);
         options.cloudStatus().set(CloudStatus.OFF);
-        options.guiScale().set(2);
+        options.guiScale().set(3); // the largest scale 1280x720 allows
         options.bobView().set(false);
         options.prioritizeChunkUpdates().set(PrioritizeChunkUpdates.NEARBY);
         options.inactivityFpsLimit().set(InactivityFpsLimit.MINIMIZED);

@@ -48,7 +48,7 @@ O mundo de demo fica em `fabric/run-demo/`, também fora do git.
   - uma camada de grama em y = -64 sobre o vazio;
   - seed fixa e modo pacífico;
   - cada cena é montada em criativo e só depois passa para sobrevivência.
-- **Cena limpa.** Meio-dia fixo, sem chuva, mobs, nuvens, toasts nem som. FOV 70, GUI scale 2, framebuffer de 1280x720 exatos.
+- **Cena limpa.** Meio-dia fixo, sem chuva, mobs, nuvens, toasts nem som. FOV 70, GUI scale 3 (a maior permitida em 720p), framebuffer de 1280x720 exatos.
 - **Ticks e frames.** Cada passo da gravação faz, nesta ordem:
   1. roda `/tick step 1` com o mundo em `/tick freeze`;
   2. roda exatamente 1 tick do servidor e 1 tick do cliente;
@@ -64,7 +64,7 @@ Crie um JSON em `fabric/src/demo/resources/demo/scenes/`. O jeito mais fácil é
 
 Campos:
 - `duration`: quantos ticks gravar (20 por segundo).
-- `hud`: partes do HUD que ficam visíveis. As opções são `crosshair`, `hotbar`, `bars` (vida, fome e XP) e `quickmine` (contagem e mensagem do QuickMine). O resto fica sempre escondido.
+- `hud`: partes do HUD que ficam visíveis. As opções são `crosshair`, `hotbar`, `bars` (vida, fome e XP), `actionbar` (mensagens da barra de ação, como o aviso do Tool Protection) e `quickmine` (contagem e mensagem do QuickMine). O resto fica sempre escondido.
 - `hand`: se a mão com a ferramenta aparece.
 - `tool`: item do slot 1, no formato do `/item`. O padrão é uma picareta de netherite com Eficiência V.
 - `player`: posição `x`, `y`, `z`. O chão fica em y = -63.
@@ -79,9 +79,13 @@ Campos:
   - `{"tick": 30, "command": "..."}`;
   - qualquer ação pode levar `"variant"`, para valer só numa das variantes.
 - `variants`: grava a cena uma vez para cada variante, por exemplo `["vanilla", "quickmine"]`.
-- `captions`: lista de `{from, to, text}`, em ticks, usada com `-Captions`.
+- `captions`: lista de `{from, to, text}`, em ticks, usada com `-Captions`. Use `"top": true` para pôr a legenda no alto, quando a parte de baixo mostra a hotbar.
+- `sideBySideCrop` (cenas com variantes): largura do recorte central de cada gravação no lado a lado. Com `640`, o par sai em 1280x720.
+- `gifWidth`: largura do GIF desta cena (o padrão é 720).
+- `zoom`: `{from, x, y, w, h}`. A partir do tick `from`, corta para esse retângulo do frame de 1280x720 e amplia sem suavizar. Use proporção 16:9, como `320x180`.
 
 Dicas:
 - O alcance é de 4,5 blocos. Deixe o bloco atrás do alvo fora do alcance, ou faça dele parte do veio. Assim, depois da quebra, a prévia não acende a parede de trás.
 - O log mostra `Target ... broken on the client at tick N`, que ajuda a acertar o tempo do roteiro.
+- Barra de durabilidade: ela tem 13 px e arredonda. Para a barra mexer de forma visível, a cena `durability` usa o componente `max_damage` baixo.
 - Câmera em movimento deixa o GIF bem maior, porque cada frame muda inteiro. Para o GIF do README, prefira a câmera parada.

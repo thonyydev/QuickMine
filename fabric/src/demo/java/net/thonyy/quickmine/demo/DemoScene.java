@@ -20,7 +20,7 @@ public final class DemoScene {
     public String name;
     /** Total recorded ticks. */
     public int duration = 60;
-    /** HUD parts to keep: "crosshair", "hotbar", "bars", "quickmine". Everything else is hidden. */
+    /** HUD parts to keep: "crosshair", "hotbar", "bars", "actionbar", "quickmine". Everything else is hidden. */
     public List<String> hud = new ArrayList<>();
     /** Whether the first-person hand (with the tool) is drawn. */
     public boolean hand = true;
