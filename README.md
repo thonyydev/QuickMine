@@ -23,6 +23,20 @@ A lightweight vein miner for Minecraft. Hold a key while mining and QuickMine br
 | 1.21.8 | Fabric, NeoForge | [`1.21.8`](../../tree/1.21.8) | Architectury API (+ Fabric API on Fabric) |
 | 1.20.1 | Fabric, Forge | [`1.20.1`](../../tree/1.20.1) | Architectury API (+ Fabric API on Fabric) |
 
+### Older versions
+
+These earlier releases are still available on [CurseForge](https://www.curseforge.com/projects/1189025) but are no longer updated, and their source predates this repository.
+
+| Minecraft | Last version | Loaders |
+|---|---|---|
+| 1.21.7 | 0.4.1 | Fabric, NeoForge |
+| 1.21.6 | 0.4.0 | Fabric, NeoForge |
+| 1.21.5 | 0.3.0 | Fabric, NeoForge |
+| 1.21.4 | 0.2.1 | Fabric, NeoForge |
+| 1.21.3 | 0.2.0 | Fabric, NeoForge |
+| 1.21.1 | 0.4.2 (Fabric, NeoForge), 0.1.1 (Forge) | Fabric, NeoForge, Forge |
+| 1.21 | 0.1.0 | Forge |
+
 Install the mod on both the client and the server. [Mod Menu](https://modrinth.com/mod/modmenu) is optional on Fabric and adds the settings button.
 
 ## Usage
