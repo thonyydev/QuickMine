@@ -1,0 +1,66 @@
+# QuickMine
+
+A lightweight vein miner for Minecraft. Hold a key while mining and QuickMine breaks the whole connected ore vein (or tree) at once, with a live outline showing exactly which blocks will go.
+
+**Download:** [CurseForge](https://www.curseforge.com/projects/1189025)
+
+## Features
+
+- **Live preview:** an outline of the vein and a block counter while you hold the key.
+- **Hold or toggle** activation, plus an optional key to open the settings.
+- **Tool protection:** the vein stops before your tool breaks.
+- **Ore variants together:** iron ore and deepslate iron ore are mined as one vein. Uses ore tags, so ores from other mods work too.
+- **Allowed blocks list:** block IDs and tags such as `#c:ores` or `#minecraft:logs`.
+- **Optional rules:** require the correct tool, fell whole trees (natural leaves included), XP and drops sent to the player, configurable hunger cost.
+- **Server-authoritative:** on a server, its rules apply to everyone. Claim mods, spawn protection and the world border are respected.
+- **Translations:** English, Portuguese (Brazil), Spanish, French, German, Russian, Chinese (Simplified), Japanese and Korean.
+
+## Supported versions
+
+| Minecraft | Loaders | Branch | Requires |
+|---|---|---|---|
+| 1.21.10 | Fabric, NeoForge | [`1.21.10`](../../tree/1.21.10) | Architectury API (+ Fabric API on Fabric) |
+| 1.21.8 | Fabric, NeoForge | [`1.21.8`](../../tree/1.21.8) | Architectury API (+ Fabric API on Fabric) |
+| 1.20.1 | Fabric, Forge | [`1.20.1`](../../tree/1.20.1) | Architectury API (+ Fabric API on Fabric) |
+
+Install the mod on both the client and the server. [Mod Menu](https://modrinth.com/mod/modmenu) is optional on Fabric and adds the settings button.
+
+## Usage
+
+- Hold **V** (rebindable under Options > Controls > Key Binds > QuickMine) and mine a block.
+- `/quickmine status` shows the active rules; `/quickmine reload` (operators) reloads the config file.
+
+## Configuration
+
+Server rules live in `config/quickmine.json` and can also be edited in game (Mod Menu on Fabric, the Mods screen on Forge/NeoForge). Missing fields keep their defaults, so modpacks can ship a partial file.
+
+| Field | Default | Description |
+|---|---|---|
+| `maxBlocks` | `64` | Maximum blocks per vein (1-256). |
+| `toggleMode` | `false` | Press the key once to enable, again to disable. |
+| `protectTool` | `true` | Stop before the tool would break. |
+| `allowedBlocks` | `[]` | Block IDs or `#tags`; empty means all blocks. |
+| `requireCorrectTool` | `false` | Only start a vein with the right tool for the block. |
+| `matchVariants` | `true` | Mine related variants (e.g. deepslate ores) together. |
+| `fellTrees` | `false` | Also break the tree's natural leaves (uses tool durability). |
+| `collectXp` | `true` | Move experience orbs to the player. |
+| `dropsToInventory` | `true` | Put drops in the inventory; otherwise they gather at the first block. |
+| `exhaustionPerBlock` | `0.025` | Hunger exhaustion per extra block (0-1). |
+
+Visual options (outline, counter, opacity) are per player in `config/quickmine-client.json`.
+
+## Building
+
+Requires JDK 21 (the 1.20.1 branch compiles for Java 17 but Gradle still runs on 21).
+
+```sh
+./gradlew build          # jars in fabric/build/libs and neoforge/build/libs (forge/ on 1.20.1)
+./gradlew :common:test   # unit tests
+./gradlew :fabric:runClient
+```
+
+Each Minecraft version lives on its own branch; releases are tagged `v<mod version>+<minecraft version>`.
+
+## License
+
+[MIT](LICENSE)
