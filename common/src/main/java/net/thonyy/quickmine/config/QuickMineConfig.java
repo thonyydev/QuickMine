@@ -4,7 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import dev.architectury.platform.Platform;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import net.thonyy.quickmine.BlockFilter;
 
@@ -131,7 +131,7 @@ public final class QuickMineConfig {
         for (String entry : entries) {
             String trimmed = entry == null ? "" : entry.trim();
             boolean tag = trimmed.startsWith(BlockFilter.TAG_PREFIX);
-            ResourceLocation id = ResourceLocation.tryParse(tag ? trimmed.substring(1) : trimmed);
+            Identifier id = Identifier.tryParse(tag ? trimmed.substring(1) : trimmed);
             if (trimmed.isEmpty() || id == null || (tag && trimmed.length() == 1)) {
                 throw new IllegalArgumentException("Invalid block id: " + entry);
             }

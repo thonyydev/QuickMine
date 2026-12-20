@@ -8,7 +8,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.thonyy.quickmine.BlockFilter;
 import net.thonyy.quickmine.config.QuickMineConfig;
 
@@ -120,7 +120,7 @@ public final class QuickMineConfigScreen extends Screen {
         if (!serverControlled) {
             for (String id : allowedBlocks) {
                 // Tags are only known inside a world (and datapacks can add them), so only block ids are checked.
-                if (!id.startsWith(BlockFilter.TAG_PREFIX) && !BuiltInRegistries.BLOCK.containsKey(ResourceLocation.parse(id))) {
+                if (!id.startsWith(BlockFilter.TAG_PREFIX) && !BuiltInRegistries.BLOCK.containsKey(Identifier.parse(id))) {
                     errorMessage = Component.translatable("screen.quickmine.config.allowed_blocks.unknown", id);
                     return;
                 }

@@ -7,7 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.BlockHitResult;
@@ -60,7 +60,7 @@ public final class QuickMineOutlineRenderer {
         if (poses == null || buffers == null || client.level == null || client.player == null
                 || client.gameMode == null || client.screen != null || client.options.hideGui
                 || !client.isWindowActive() || !client.player.isAlive() || client.player.isSpectator()
-                || camera.getEntity() != client.player || !KeyBindings.isActive()
+                || camera.entity() != client.player || !KeyBindings.isActive()
                 || (!QuickMineConfig.isToggleMode() && !KeyBindings.QUICKMINE_KEY.isDown())
                 || !(client.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK
                 || !hit.getBlockPos().equals(target)) {
@@ -109,7 +109,7 @@ public final class QuickMineOutlineRenderer {
         }
 
         var outlines = new ArrayList<Outline>(blocks.size());
-        CollisionContext collision = CollisionContext.of(camera.getEntity());
+        CollisionContext collision = CollisionContext.of(camera.entity());
         for (BlockPos pos : blocks) {
             // Keep the original target outline untouched and avoid drawing it twice.
             if (!pos.equals(target)) {
@@ -122,21 +122,23 @@ public final class QuickMineOutlineRenderer {
         if (outlines.isEmpty()) {
             return;
         }
-        Vec3 eye = camera.getPosition();
+        Vec3 eye = camera.position();
         boolean highContrast = client.options.highContrastBlockOutline().get();
         if (highContrast) {
-            draw(outlines, poses, buffers.getBuffer(RenderType.secondaryBlockOutline()), eye, 0xFF000000);
+            draw(outlines, poses, buffers.getBuffer(RenderTypes.secondaryBlockOutline()), eye, 0xFF000000, 7.0F);
         }
-        draw(outlines, poses, buffers.getBuffer(RenderType.lines()), eye,
-                QuickMineClientConfig.outlineColor(highContrast));
+        draw(outlines, poses, buffers.getBuffer(RenderTypes.lines()), eye,
+                QuickMineClientConfig.outlineColor(highContrast), client.getWindow().getAppropriateLineWidth());
         // The vanilla render pass owns buffer flushing, depth state and camera matrices.
     }
 
-    private static void draw(List<Outline> outlines, PoseStack poses, VertexConsumer vertices, Vec3 eye, int color) {
+    // Line widths match vanilla: 7 for the high-contrast backing, the window's line width otherwise.
+    private static void draw(List<Outline> outlines, PoseStack poses, VertexConsumer vertices, Vec3 eye, int color,
+                             float lineWidth) {
         for (Outline outline : outlines) {
             BlockPos pos = outline.pos();
             ShapeRenderer.renderShape(poses, vertices, outline.shape(),
-                    pos.getX() - eye.x, pos.getY() - eye.y, pos.getZ() - eye.z, color);
+                    pos.getX() - eye.x, pos.getY() - eye.y, pos.getZ() - eye.z, color, lineWidth);
         }
     }
 

@@ -6,7 +6,7 @@ import dev.architectury.networking.NetworkManager;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.thonyy.quickmine.QuickMine;
 import net.thonyy.quickmine.config.QuickMineConfig;
 import net.thonyy.quickmine.network.QuickMineNetworking;
@@ -15,7 +15,7 @@ import org.lwjgl.glfw.GLFW;
 public final class KeyBindings {
     // Since 1.21.9 key categories are objects; each loader registers this one (label: key.category.quickmine.main).
     public static final KeyMapping.Category CATEGORY =
-            new KeyMapping.Category(ResourceLocation.fromNamespaceAndPath(QuickMine.MOD_ID, "main"));
+            new KeyMapping.Category(Identifier.fromNamespaceAndPath(QuickMine.MOD_ID, "main"));
     public static final KeyMapping QUICKMINE_KEY = new KeyMapping(
             "key.quickmine.activate", InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_V, CATEGORY);

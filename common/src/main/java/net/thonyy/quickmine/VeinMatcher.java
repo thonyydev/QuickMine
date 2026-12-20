@@ -1,6 +1,6 @@
 package net.thonyy.quickmine;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -39,7 +39,7 @@ public final class VeinMatcher {
     }
 
     /** Only per-material groups. Broad tags like {@code c:ores} or {@code minecraft:logs} would merge different veins. */
-    static boolean isVariantTag(ResourceLocation tag) {
+    static boolean isVariantTag(Identifier tag) {
         String path = tag.getPath();
         return switch (tag.getNamespace()) {
             case "c" -> path.startsWith("ores/") && path.length() > "ores/".length();

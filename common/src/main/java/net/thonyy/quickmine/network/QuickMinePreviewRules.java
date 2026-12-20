@@ -4,7 +4,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import net.thonyy.quickmine.BlockFilter;
 import net.thonyy.quickmine.QuickMine;
@@ -20,7 +20,7 @@ public record QuickMinePreviewRules(int maxBlocks, boolean protectTool, boolean 
                                     boolean matchVariants, List<String> allowedBlocks)
         implements CustomPacketPayload {
     public static final Type<QuickMinePreviewRules> TYPE = new Type<>(
-            ResourceLocation.fromNamespaceAndPath(QuickMine.MOD_ID, "preview_rules_v2"));
+            Identifier.fromNamespaceAndPath(QuickMine.MOD_ID, "preview_rules_v2"));
     public static final int MAX_BLOCK_IDS = 4096;
     public static final StreamCodec<RegistryFriendlyByteBuf, QuickMinePreviewRules> STREAM_CODEC = StreamCodec.of(
             (buf, rules) -> {

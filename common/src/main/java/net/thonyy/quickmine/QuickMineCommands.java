@@ -23,7 +23,7 @@ public final class QuickMineCommands {
                         .executes(QuickMineCommands::status)
                         .then(Commands.literal("status").executes(QuickMineCommands::status))
                         .then(Commands.literal("reload")
-                                .requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                                 .executes(QuickMineCommands::reload))));
     }
 

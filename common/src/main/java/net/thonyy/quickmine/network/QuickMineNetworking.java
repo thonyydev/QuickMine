@@ -6,7 +6,7 @@ import dev.architectury.utils.Env;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.thonyy.quickmine.QuickMine;
 import net.thonyy.quickmine.QuickMineState;
@@ -17,7 +17,7 @@ public final class QuickMineNetworking {
 
     public static final CustomPacketPayload.Type<QuickMineStatePayload> QUICKMINE_STATE =
             new CustomPacketPayload.Type<>(
-                    ResourceLocation.fromNamespaceAndPath(
+                    Identifier.fromNamespaceAndPath(
                             QuickMine.MOD_ID,
                             "state"
                     )
@@ -114,7 +114,7 @@ public final class QuickMineNetworking {
 
         public static final Type<QuickMineResultPayload> TYPE =
                 new Type<>(
-                        ResourceLocation.fromNamespaceAndPath(
+                        Identifier.fromNamespaceAndPath(
                                 QuickMine.MOD_ID,
                                 "result"
                         )
