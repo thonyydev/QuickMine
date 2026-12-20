@@ -10,6 +10,8 @@ bin/
 # Loom / Architectury
 .architectury-transformer/
 run/
+# Demo recorder world and options (fabric/run-demo)
+run-demo/
 logs/
 remappedSrc/
 

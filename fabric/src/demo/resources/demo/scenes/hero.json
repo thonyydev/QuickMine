@@ -1,0 +1,38 @@
+{
+  "name": "hero",
+  "duration": 75,
+  "hud": [],
+  "hand": true,
+  "player": {"x": 0.5, "y": -63, "z": -1.0},
+  "setup": [
+    "fill -6 -63 3 6 -57 5 minecraft:deepslate",
+    "setblock -4 -62 3 minecraft:tuff",
+    "setblock -3 -59 3 minecraft:tuff",
+    "setblock 3 -60 3 minecraft:tuff",
+    "setblock 4 -62 3 minecraft:cobbled_deepslate",
+    "setblock -1 -60 3 minecraft:deepslate_diamond_ore",
+    "setblock 0 -60 3 minecraft:deepslate_diamond_ore",
+    "setblock -1 -61 3 minecraft:deepslate_diamond_ore",
+    "setblock 0 -61 3 minecraft:deepslate_diamond_ore",
+    "setblock 1 -61 3 minecraft:deepslate_diamond_ore",
+    "setblock 0 -62 3 minecraft:deepslate_diamond_ore",
+    "setblock 1 -62 3 minecraft:deepslate_diamond_ore",
+    "setblock 2 -62 3 minecraft:deepslate_diamond_ore",
+    "setblock 0 -62 4 minecraft:deepslate_diamond_ore",
+    "setblock 0 -61 4 minecraft:deepslate_diamond_ore",
+    "setblock 1 -61 4 minecraft:deepslate_diamond_ore"
+  ],
+  "camera": [
+    {"tick": 0, "yaw": 0, "pitch": -10}
+  ],
+  "script": [
+    {"tick": 20, "press": "quickmine"},
+    {"tick": 40, "press": "attack"},
+    {"tick": 50, "release": "attack"},
+    {"tick": 52, "release": "quickmine"}
+  ],
+  "captions": [
+    {"from": 18, "to": 40, "text": "Hold V"},
+    {"from": 48, "to": 75, "text": "Whole vein mined"}
+  ]
+}

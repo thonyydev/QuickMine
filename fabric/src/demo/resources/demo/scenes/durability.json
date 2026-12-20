@@ -1,0 +1,41 @@
+{
+  "name": "durability",
+  "duration": 80,
+  "hud": ["crosshair", "hotbar", "bars", "quickmine"],
+  "hand": true,
+  "tool": "minecraft:netherite_pickaxe[max_damage=32,damage=20,enchantments={\"minecraft:efficiency\":5}]",
+  "player": {"x": 0.5, "y": -63, "z": -1.0},
+  "setup": [
+    "fill -6 -63 3 6 -57 5 minecraft:stone",
+    "setblock -3 -61 3 minecraft:andesite",
+    "setblock 4 -59 3 minecraft:diorite",
+    "setblock 0 -59 3 minecraft:iron_ore",
+    "setblock 1 -59 3 minecraft:iron_ore",
+    "setblock -1 -60 3 minecraft:iron_ore",
+    "setblock 0 -60 3 minecraft:iron_ore",
+    "setblock 1 -60 3 minecraft:iron_ore",
+    "setblock 2 -60 3 minecraft:iron_ore",
+    "setblock -1 -61 3 minecraft:iron_ore",
+    "setblock 0 -61 3 minecraft:iron_ore",
+    "setblock 1 -61 3 minecraft:iron_ore",
+    "setblock 2 -61 3 minecraft:iron_ore",
+    "setblock 0 -62 3 minecraft:iron_ore",
+    "setblock 1 -62 3 minecraft:iron_ore",
+    "setblock 2 -62 3 minecraft:iron_ore",
+    "setblock 0 -61 4 minecraft:iron_ore",
+    "setblock 1 -60 4 minecraft:iron_ore"
+  ],
+  "camera": [
+    {"tick": 0, "yaw": 0, "pitch": -10}
+  ],
+  "script": [
+    {"tick": 15, "press": "quickmine"},
+    {"tick": 35, "press": "attack"},
+    {"tick": 42, "release": "attack"},
+    {"tick": 47, "release": "quickmine"}
+  ],
+  "captions": [
+    {"from": 0, "to": 35, "text": "Almost broken pickaxe"},
+    {"from": 42, "to": 80, "text": "Tool Protection stops before it breaks"}
+  ]
+}

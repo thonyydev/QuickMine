@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "quickmine_demo",
+  "version": "dev",
+  "name": "QuickMine Demo Recorder",
+  "description": "Development-only scene recorder for QuickMine videos and GIFs. Never shipped.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["net.thonyy.quickmine.demo.QuickMineDemo"]
+  },
+  "mixins": ["quickmine_demo.mixins.json"],
+  "depends": {
+    "quickmine": "*",
+    "fabric-api": "*"
+  }
+}

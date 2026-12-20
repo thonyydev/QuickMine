@@ -1,0 +1,35 @@
+{
+  "name": "diagonal",
+  "duration": 70,
+  "hud": ["quickmine"],
+  "hand": true,
+  "player": {"x": 0.5, "y": -63, "z": -1.0},
+  "setup": [
+    "fill -6 -63 3 6 -57 5 minecraft:stone",
+    "setblock -4 -60 3 minecraft:andesite",
+    "setblock 4 -61 3 minecraft:diorite",
+    "setblock 3 -58 3 minecraft:andesite",
+    "setblock 0 -61 3 minecraft:emerald_ore",
+    "setblock -1 -62 3 minecraft:emerald_ore",
+    "setblock 1 -62 3 minecraft:emerald_ore",
+    "setblock -1 -60 3 minecraft:emerald_ore",
+    "setblock 1 -60 3 minecraft:emerald_ore",
+    "setblock -2 -63 3 minecraft:emerald_ore",
+    "setblock 2 -63 3 minecraft:emerald_ore",
+    "setblock -2 -59 3 minecraft:emerald_ore",
+    "setblock 2 -59 3 minecraft:emerald_ore"
+  ],
+  "camera": [
+    {"tick": 0, "yaw": 0, "pitch": -10}
+  ],
+  "script": [
+    {"tick": 15, "press": "quickmine"},
+    {"tick": 35, "press": "attack"},
+    {"tick": 45, "release": "attack"},
+    {"tick": 47, "release": "quickmine"}
+  ],
+  "captions": [
+    {"from": 15, "to": 35, "text": "Diagonals count too"},
+    {"from": 42, "to": 70, "text": "Whole vein mined"}
+  ]
+}

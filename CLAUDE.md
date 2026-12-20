@@ -17,6 +17,7 @@ Use o Gradle wrapper (no PowerShell do Windows: `.\gradlew.bat`). O Gradle preci
 - Uma classe de teste: `./gradlew :common:test --tests net.thonyy.quickmine.QuickMineScannerTest`
 - Um método de teste: `./gradlew :common:test --tests "net.thonyy.quickmine.QuickMineScannerTest.nomeDoMetodo"`
 - Publicar no CurseForge e no Modrinth: `./gradlew publishMods` (Mod Publish Plugin, configurado no `build.gradle` da raiz). Usa `curseforge_id`, `modrinth_id` e `release_type` do `gradle.properties`, as notas do `CHANGELOG.md` e os tokens `CURSEFORGE_TOKEN`/`MODRINTH_TOKEN` (variáveis de ambiente ou o arquivo `.env` da raiz, que não deve ser compartilhado); o Modrinth só entra com `modrinth_id` e `MODRINTH_TOKEN` preenchidos, e sem `CURSEFORGE_TOKEN` tudo vira dry run em `build/publishMods`. Roda `:common:test` antes.
+- Vídeos/GIFs de demonstração: `./tools/demo/record.ps1 -Scene hero` (ou `all`; precisa do ffmpeg no PATH). Roda `:fabric:runDemo` e grava em `docs/media`; detalhes em `docs/demo.md`. O código de demo fica no source set `demo` do `fabric` (mod `quickmine_demo`, só no classpath do `runDemo`, nunca no jar); as cenas são JSON em `fabric/src/demo/resources/demo/scenes/`.
 
 Não há ferramentas de lint/formatação configuradas.
 

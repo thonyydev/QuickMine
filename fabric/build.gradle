@@ -58,3 +58,29 @@ shadowJar {
 remapJar {
     inputFile.set shadowJar.archiveFile
 }
+
+// Dev-only demo recorder (tools/demo/record.ps1). The demo source set is only on the runDemo classpath;
+// shadowJar/remapJar/sourcesJar package the main source set, so nothing from it reaches the release jar.
+sourceSets {
+    demo {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+loom {
+    runs {
+        demo {
+            client()
+            name = 'Demo Client'
+            source sourceSets.demo
+            runDir = 'run-demo'
+            ideConfigGenerated = false
+            programArgs '--width', '1280', '--height', '720', '--quickPlaySingleplayer', 'quickmine-demo'
+            property 'quickmine.demo.scene', (project.findProperty('demoScene') ?: 'hero').toString()
+            property 'quickmine.demo.framesPerTick', (project.findProperty('demoFramesPerTick') ?: '1').toString()
+            property 'quickmine.demo.out', rootProject.file('build/demo-frames').absolutePath
+            property 'quickmine.demo.scenes', file('src/demo/resources/demo/scenes').absolutePath
+        }
+    }
+}
