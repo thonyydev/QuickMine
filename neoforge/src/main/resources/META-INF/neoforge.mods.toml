@@ -1,6 +1,6 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
-#issueTrackerURL = ""
+issueTrackerURL = "https://github.com/thonyydev/QuickMine/issues"
 license = "MIT"
 
 [[mods]]
@@ -12,6 +12,7 @@ description = '''
 QuickMine is a lightweight vein miner mod that lets you quickly break connected ore veins by holding a configurable key while mining.
 '''
 logoFile="assets/quickmine/icon.png"
+displayURL = "https://github.com/thonyydev/QuickMine"
 
 [[dependencies.quickmine]]
 modId = "neoforge"
