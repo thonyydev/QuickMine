@@ -104,4 +104,14 @@ class QuickMineClientConfigTest {
         assertFalse(QuickMineConfig.isProtectTool());
         assertEquals(java.util.List.of("minecraft:stone"), QuickMineConfig.getAllowedBlocks());
     }
+
+    @Test void chosenShapeSurvivesReloadAndOtherSaves() {
+        assertEquals(net.thonyy.quickmine.MiningShape.VEIN, QuickMineClientConfig.shape());
+        assertTrue(QuickMineClientConfig.setShape(path, net.thonyy.quickmine.MiningShape.STAIRS));
+        assertTrue(QuickMineClientConfig.save(path, false, true, 60));
+        QuickMineClientConfig.load(directory.resolve("defaults.json"));
+        QuickMineClientConfig.load(path);
+        assertEquals(net.thonyy.quickmine.MiningShape.STAIRS, QuickMineClientConfig.shape());
+        assertFalse(QuickMineClientConfig.showOutline());
+    }
 }

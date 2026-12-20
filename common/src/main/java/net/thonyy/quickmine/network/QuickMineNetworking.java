@@ -8,6 +8,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.thonyy.quickmine.MiningShape;
 import net.thonyy.quickmine.QuickMine;
 import net.thonyy.quickmine.QuickMineState;
 import net.thonyy.quickmine.client.QuickMineClientNetworking;
@@ -19,7 +20,7 @@ public final class QuickMineNetworking {
             new CustomPacketPayload.Type<>(
                     Identifier.fromNamespaceAndPath(
                             QuickMine.MOD_ID,
-                            "state"
+                            "state_v2"
                     )
             );
 
@@ -36,7 +37,8 @@ public final class QuickMineNetworking {
 
                             QuickMineState.setActive(
                                     player.getUUID(),
-                                    isActive
+                                    isActive,
+                                    MiningShape.byId(payload.shape())
                             );
                             if (isActive) {
                                 sendPreviewRules(player);
@@ -59,15 +61,14 @@ public final class QuickMineNetworking {
             return;
         }
         QuickMinePreviewRules rules = QuickMinePreviewRules.current();
-        // An unusually large whitelist disables only the remote preview.
-        if (rules.allowedBlocks().size() <= QuickMinePreviewRules.MAX_BLOCK_IDS) {
+        if (rules.fitsInPacket()) {
             NetworkManager.sendToPlayer(player, rules);
         }
     }
 
-    public static void sendState(boolean active) {
+    public static void sendState(boolean active, MiningShape shape) {
         NetworkManager.sendToServer(
-                new QuickMineStatePayload(active)
+                new QuickMineStatePayload(active, shape.ordinal())
         );
     }
 
@@ -84,8 +85,10 @@ public final class QuickMineNetworking {
         );
     }
 
+    /** @param shape the {@link MiningShape} ordinal; unknown values fall back to the vein */
     public record QuickMineStatePayload(
-            boolean active
+            boolean active,
+            int shape
     ) implements CustomPacketPayload {
 
         public static final StreamCodec<
@@ -93,12 +96,15 @@ public final class QuickMineNetworking {
                 QuickMineStatePayload
                 > STREAM_CODEC =
                 StreamCodec.of(
-                        (buf, payload) ->
-                                buf.writeBoolean(payload.active()),
+                        (buf, payload) -> {
+                            buf.writeBoolean(payload.active());
+                            buf.writeVarInt(payload.shape());
+                        },
 
                         buf ->
                                 new QuickMineStatePayload(
-                                        buf.readBoolean()
+                                        buf.readBoolean(),
+                                        buf.readVarInt()
                                 )
                 );
 

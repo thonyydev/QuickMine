@@ -31,6 +31,71 @@ class QuickMineConfigTest {
         assertTrue(QuickMineConfig.isCollectXp());
         assertTrue(QuickMineConfig.isDropsToInventory());
         assertEquals(0.025F, QuickMineConfig.getExhaustionPerBlock());
+        assertTrue(QuickMineConfig.getDeniedBlocks().isEmpty());
+        assertTrue(QuickMineConfig.isHarvestCrops());
+        assertTrue(QuickMineConfig.isReplantSaplings());
+        assertTrue(QuickMineConfig.isAllowShapes());
+    }
+
+    /** A complete file as QuickMine 0.5.x writes it, with every 0.5 rule changed from its default. */
+    @Test void fullFileFromVersion05LoadsWithNewRulesAtTheirDefaults() throws Exception {
+        Files.writeString(path, """
+                {
+                  "maxBlocks": 200,
+                  "toggleMode": true,
+                  "protectTool": false,
+                  "allowedBlocks": [
+                    "minecraft:iron_ore",
+                    "#minecraft:logs"
+                  ],
+                  "requireCorrectTool": true,
+                  "matchVariants": false,
+                  "fellTrees": true,
+                  "collectXp": false,
+                  "dropsToInventory": false,
+                  "exhaustionPerBlock": 0.1
+                }
+                """);
+        assertTrue(QuickMineConfig.load(path));
+
+        assertEquals(200, QuickMineConfig.getMaxBlocks());
+        assertTrue(QuickMineConfig.isToggleMode());
+        assertFalse(QuickMineConfig.isProtectTool());
+        assertEquals(List.of("minecraft:iron_ore", "#minecraft:logs"), QuickMineConfig.getAllowedBlocks());
+        assertTrue(QuickMineConfig.isRequireCorrectTool());
+        assertFalse(QuickMineConfig.isMatchVariants());
+        assertTrue(QuickMineConfig.isFellTrees());
+        assertFalse(QuickMineConfig.isCollectXp());
+        assertFalse(QuickMineConfig.isDropsToInventory());
+        assertEquals(0.1F, QuickMineConfig.getExhaustionPerBlock());
+        // New in 0.6.0: the defaults of QuickMineConfig.Settings.
+        QuickMineConfig.Settings defaults = new QuickMineConfig.Settings();
+        assertEquals(defaults.deniedBlocks, QuickMineConfig.getDeniedBlocks());
+        assertEquals(defaults.harvestCrops, QuickMineConfig.isHarvestCrops());
+        assertEquals(defaults.replantSaplings, QuickMineConfig.isReplantSaplings());
+        assertEquals(defaults.allowShapes, QuickMineConfig.isAllowShapes());
+
+        // The first save in 0.6 keeps the old rules and writes the new ones.
+        assertTrue(QuickMineConfig.save(path, QuickMineConfig.snapshot()));
+        String saved = Files.readString(path);
+        assertTrue(saved.contains("\"maxBlocks\": 200"), saved);
+        assertTrue(saved.contains("\"deniedBlocks\": []"), saved);
+        assertTrue(saved.contains("\"allowShapes\": true"), saved);
+    }
+
+    @Test void blockedListAndNewRulesSurviveSaveAndReload() {
+        var settings = QuickMineConfig.snapshot();
+        settings.deniedBlocks = List.of("spawner", " #minecraft:beds", "minecraft:spawner");
+        settings.harvestCrops = false;
+        settings.replantSaplings = false;
+        settings.allowShapes = false;
+        assertTrue(QuickMineConfig.save(path, settings));
+        QuickMineConfig.load(directory.resolve("defaults.json"));
+        assertTrue(QuickMineConfig.load(path));
+        assertEquals(List.of("minecraft:spawner", "#minecraft:beds"), QuickMineConfig.getDeniedBlocks());
+        assertFalse(QuickMineConfig.isHarvestCrops());
+        assertFalse(QuickMineConfig.isReplantSaplings());
+        assertFalse(QuickMineConfig.isAllowShapes());
     }
 
     @Test void allSettingsSurviveSaveAndReload() {

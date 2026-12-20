@@ -1,6 +1,9 @@
-## QuickMine 0.5.1 for Minecraft 1.21.10
+## QuickMine 0.6.0 for Minecraft 1.21.11
 
-- Updated to Minecraft 1.21.10 (Fabric and NeoForge).
-- The block counter no longer says "Preview" when outlines are hidden; it shows just the number of blocks.
-- New translations: Spanish, French, German, Russian, Chinese (Simplified), Japanese and Korean.
-- Includes everything from 0.5.0: ore variants mined together, tags in the allowed blocks list, optional correct-tool rule, optional tree felling, XP and drops sent to the player, configurable hunger cost, and the `/quickmine status` and `/quickmine reload` commands.
+- Updated to Minecraft 1.21.11 (Fabric and NeoForge).
+- New mining shapes: besides the vein, dig a 3x3 tunnel, a staircase down or a flat layer. Scroll while holding the activation key (or bind "Cycle Mining Shape") to switch; the outline shows the shape before you mine. Shapes skip containers and liquids.
+- Crop harvesting: breaking a fully grown crop harvests the grown crops around it and replants them with seeds from the harvest. Young crops are left to grow. Works with wheat, carrots, potatoes, beetroots, nether wart, cocoa and most modded crops.
+- Sapling replanting: after cutting down a tree, a sapling is planted where the trunk stood, taken from the tree's drops or a matching one from your inventory.
+- New blocked blocks list (`deniedBlocks`): IDs or tags that QuickMine never mines, e.g. spawners.
+- New server rules in `quickmine.json`: `harvestCrops`, `replantSaplings`, `allowShapes` and `deniedBlocks`, also in the Advanced screen and in `/quickmine status`.
+- Pressing the QuickMine key on a server without QuickMine (or with a version that can't talk to yours) now says so instead of doing nothing. Mixing 0.5 and 0.6 between client and server never disconnects; QuickMine just stays off.

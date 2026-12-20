@@ -3,6 +3,7 @@ package net.thonyy.quickmine.client;
 import dev.architectury.event.events.client.ClientGuiEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.thonyy.quickmine.MiningShape;
 import net.thonyy.quickmine.config.QuickMineConfig;
 import net.thonyy.quickmine.config.QuickMineClientConfig;
 
@@ -33,6 +34,15 @@ public final class QuickMineHud {
                 graphics.drawString(minecraft.font, preview,
                         (minecraft.getWindow().getGuiScaledWidth() - minecraft.font.width(preview)) / 2,
                         minecraft.getWindow().getGuiScaledHeight() - 115, 0xFFFFFFFF, true);
+            }
+            MiningShape shape = QuickMineClientConfig.shape();
+            if (shape != MiningShape.VEIN && KeyBindings.isActive() && minecraft.screen == null
+                    && KeyBindings.shapesAvailable(minecraft)) {
+                Component label = Component.translatable("message.quickmine.shape",
+                        Component.translatable(shape.translationKey()));
+                graphics.drawString(minecraft.font, label,
+                        (minecraft.getWindow().getGuiScaledWidth() - minecraft.font.width(label)) / 2,
+                        minecraft.getWindow().getGuiScaledHeight() - 128, 0xFFFFFF55, true);
             }
             if (QuickMineConfig.isToggleMode() && KeyBindings.isActive()) {
                 Component active = Component.translatable("message.quickmine.toggle_active");

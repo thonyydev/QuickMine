@@ -55,10 +55,17 @@ public final class QuickMineCommands {
         line(source, "require_tool", "Require Correct Tool: %s", onOff(QuickMineConfig.isRequireCorrectTool()));
         line(source, "variants", "Mine Variants Together: %s", onOff(QuickMineConfig.isMatchVariants()));
         line(source, "trees", "Tree Felling: %s", onOff(QuickMineConfig.isFellTrees()));
+        line(source, "saplings", "Replant Saplings: %s", onOff(QuickMineConfig.isReplantSaplings()));
+        line(source, "crops", "Harvest Crops: %s", onOff(QuickMineConfig.isHarvestCrops()));
+        line(source, "shapes", "Mining Shapes: %s", onOff(QuickMineConfig.isAllowShapes()));
         line(source, "xp", "XP to Player: %s", onOff(QuickMineConfig.isCollectXp()));
         line(source, "inventory", "Drops to Inventory: %s", onOff(QuickMineConfig.isDropsToInventory()));
         line(source, "hunger", "Hunger per Block: %s", QuickMineConfig.getExhaustionPerBlock());
         line(source, "allowed_blocks", "Allowed Blocks: %s", blocks);
+        List<String> denied = QuickMineConfig.getDeniedBlocks();
+        line(source, "denied_blocks", "Blocked Blocks: %s", denied.isEmpty()
+                ? Component.translatableWithFallback("command.quickmine.status.no_blocks", "None")
+                : Component.literal(String.join(", ", denied)));
         return 1;
     }
 

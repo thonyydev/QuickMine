@@ -3,6 +3,7 @@ package net.thonyy.quickmine.config;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import dev.architectury.platform.Platform;
+import net.thonyy.quickmine.MiningShape;
 
 import java.io.IOException;
 import java.nio.file.AtomicMoveNotSupportedException;
@@ -53,7 +54,7 @@ public final class QuickMineClientConfig {
             if (opacity < 20 || opacity > 100) {
                 throw new IllegalArgumentException("Outline opacity must be between 20 and 100");
             }
-            var updated = new Settings();
+            var updated = settings.copy();
             updated.showOutline = outline;
             updated.showPreviewCount = count;
             updated.outlineOpacity = opacity;
@@ -83,6 +84,28 @@ public final class QuickMineClientConfig {
         }
     }
 
+    /** The last shape the player picked; kept across sessions. */
+    public static MiningShape shape() {
+        return MiningShape.byName(settings.shape);
+    }
+
+    public static boolean setShape(MiningShape shape) {
+        return setShape(configFile(), shape);
+    }
+
+    static boolean setShape(Path path, MiningShape shape) {
+        try {
+            var updated = settings.copy();
+            updated.shape = shape.name();
+            write(path, updated);
+            settings = updated;
+            return true;
+        } catch (Exception e) {
+            System.err.println("[QuickMine] Failed to save client config: " + e.getMessage());
+            return false;
+        }
+    }
+
     public static boolean showOutline() {
         return settings.showOutline;
     }
@@ -104,6 +127,16 @@ public final class QuickMineClientConfig {
         boolean showOutline = true;
         boolean showPreviewCount = true;
         int outlineOpacity = 40;
+        String shape = MiningShape.VEIN.name();
+
+        Settings copy() {
+            var copy = new Settings();
+            copy.showOutline = showOutline;
+            copy.showPreviewCount = showPreviewCount;
+            copy.outlineOpacity = outlineOpacity;
+            copy.shape = shape;
+            return copy;
+        }
     }
 
     private QuickMineClientConfig() {

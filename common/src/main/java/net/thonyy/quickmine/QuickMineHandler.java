@@ -3,6 +3,14 @@ package net.thonyy.quickmine;
 import dev.architectury.event.EventResult;
 import dev.architectury.event.events.common.BlockEvent;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.thonyy.quickmine.network.QuickMinePreviewRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -53,58 +61,53 @@ public final class QuickMineHandler {
                         return EventResult.pass();
                     }
 
-                    // The server owns the whitelist; excluded blocks keep vanilla mining.
-                    if (!QuickMineConfig.isBlockAllowed(state)) {
-                        return EventResult.pass();
-                    }
-
-                    if (QuickMineConfig.isRequireCorrectTool() && !player.getAbilities().instabuild
-                            && !ToolProtection.isCorrectTool(player.getMainHandItem(), state)) {
-                        return EventResult.pass();
-                    }
-
                     /*
                      * Cancela a quebra original porque
                      * o próprio QuickMine já quebra o bloco inicial.
                      */
-                    return mineConnectedBlocks(serverLevel, pos, state, player)
+                    return mine(serverLevel, pos, state, player)
                             ? EventResult.interruptFalse()
                             : EventResult.pass();
                 });
     }
 
-    /** @return false when nothing could be scanned, so vanilla handles the break. */
-    private static boolean mineConnectedBlocks(
-            ServerLevel level,
-            BlockPos startPos,
-            BlockState targetState,
-            ServerPlayer player) {
+    /** @return false when QuickMine does not cover this break, so vanilla handles it. */
+    private static boolean mine(ServerLevel level, BlockPos startPos, BlockState targetState, ServerPlayer player) {
         QuickMineConfig.Settings config = QuickMineConfig.snapshot();
         GameType mode = player.gameMode.getGameModeForPlayer();
         boolean creative = player.getAbilities().instabuild;
-        // Variants must pass the whitelist too, or allowing iron_ore would also break deepslate_iron_ore.
-        Predicate<BlockState> matcher = VeinMatcher.forTarget(targetState, config.matchVariants)
-                .and(QuickMineConfig::isBlockAllowed);
 
-        // Same traversal as the client preview, so what the outline shows is what gets mined.
-        List<BlockPos> vein = QuickMineScanner.findConnectedBlocks(level, startPos, matcher, config.maxBlocks,
+        // Same planner as the client preview, so what the outline shows is what gets mined.
+        QuickMinePlanner.Plan plan = QuickMinePlanner.plan(level, player, startPos, targetState,
+                QuickMinePreviewRules.of(config), QuickMineState.getShape(player.getUUID()),
                 pos -> QuickMineScanner.canAttemptBreak(player, level, pos, mode), () -> true);
-        if (vein.isEmpty()) {
+        if (plan == null) {
             return false;
         }
 
-        List<BlockPos> broken = new ArrayList<>(vein.size());
+        List<BlockPos> broken = new ArrayList<>(plan.blocks().size());
 
         PROCESSING_PLAYERS.add(player.getUUID());
 
         try {
-            DropCollector drops = new DropCollector(level, vein);
-            boolean finished = breakBlocks(level, player, vein, matcher, config.protectTool && !creative, broken);
-            drops.collect(player, startPos, config);
+            DropCollector drops = new DropCollector(level, plan.blocks());
+            boolean finished = breakBlocks(level, player, plan.blocks(), plan.stillValid(),
+                    config.protectTool && !creative, broken);
 
-            if (finished && config.fellTrees && targetState.is(BlockTags.LOGS) && !broken.isEmpty()) {
-                fellLeaves(level, player, mode, startPos, broken, config, creative);
+            if (plan.kind() == QuickMinePlanner.Kind.CROPS) {
+                replantCrops(level, targetState, broken, drops);
+            } else if (plan.kind() == QuickMinePlanner.Kind.VEIN && targetState.is(BlockTags.LOGS)
+                    && !broken.isEmpty()) {
+                DropCollector leafDrops = finished && config.fellTrees
+                        ? fellLeaves(level, player, mode, broken, config, creative) : null;
+                if (config.replantSaplings) {
+                    replantSaplings(level, player, targetState, broken, leafDrops, drops);
+                }
+                if (leafDrops != null) {
+                    leafDrops.collect(player, startPos, config);
+                }
             }
+            drops.collect(player, startPos, config);
         } finally {
             // Always release the recursion guard, even if sending feedback fails.
             PROCESSING_PLAYERS.remove(player.getUUID());
@@ -120,6 +123,86 @@ public final class QuickMineHandler {
             }
         }
         return true;
+    }
+
+    /** Puts each harvested crop back at its first stage, paying with one seed from the harvest's drops. */
+    private static void replantCrops(ServerLevel level, BlockState crop, List<BlockPos> harvested, DropCollector drops) {
+        BlockState young = CropHarvest.replantState(crop);
+        Item seed = crop.getBlock().asItem();
+        if (seed == Items.AIR) {
+            return;
+        }
+        for (BlockPos pos : harvested) {
+            if (level.getBlockState(pos).isAir() && young.canSurvive(level, pos)
+                    && drops.take(stack -> stack.is(seed))) {
+                level.setBlock(pos, young, Block.UPDATE_ALL);
+            }
+        }
+    }
+
+    /**
+     * Plants a sapling where the trunk met the ground: from the tree's own drops first, otherwise a matching one
+     * from the player's inventory (never a different species picked at random).
+     */
+    private static void replantSaplings(ServerLevel level, ServerPlayer player, BlockState log, List<BlockPos> logs,
+                                        DropCollector leafDrops, DropCollector logDrops) {
+        Set<Identifier> matching = new HashSet<>(
+                CropHarvest.saplingCandidates(BuiltInRegistries.BLOCK.getKey(log.getBlock())));
+        Predicate<ItemStack> sameSpecies = stack -> matching.contains(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+        Predicate<ItemStack> anySapling = stack -> stack.is(ItemTags.SAPLINGS);
+        int planted = 0;
+        for (BlockPos pos : logs) {
+            // Large trees stand on up to four trunk blocks; logs above the ground never qualify.
+            if (planted >= 4 || !level.getBlockState(pos).isAir()) {
+                continue;
+            }
+            ItemStack sapling = findSapling(player, sameSpecies, anySapling, leafDrops, logDrops);
+            if (sapling == null || !(sapling.getItem() instanceof BlockItem blockItem)) {
+                return;
+            }
+            BlockState state = blockItem.getBlock().defaultBlockState();
+            if (!state.canSurvive(level, pos)) {
+                continue;
+            }
+            if (consumeSapling(player, sapling.getItem(), leafDrops, logDrops)) {
+                level.setBlock(pos, state, Block.UPDATE_ALL);
+                planted++;
+            }
+        }
+    }
+
+    /** Peeks at the sapling that would be used, without consuming it. */
+    private static ItemStack findSapling(ServerPlayer player, Predicate<ItemStack> sameSpecies,
+                                         Predicate<ItemStack> anySapling, DropCollector... drops) {
+        for (Predicate<ItemStack> wanted : List.of(sameSpecies, anySapling)) {
+            for (DropCollector collector : drops) {
+                ItemStack found = collector == null ? null : collector.peek(wanted);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
+            if (!stack.isEmpty() && sameSpecies.test(stack)) {
+                return stack;
+            }
+        }
+        return null;
+    }
+
+    private static boolean consumeSapling(ServerPlayer player, Item sapling, DropCollector... drops) {
+        for (DropCollector collector : drops) {
+            if (collector != null && collector.take(stack -> stack.is(sapling))) {
+                return true;
+            }
+        }
+        for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
+            if (!stack.isEmpty() && stack.is(sapling)) {
+                stack.shrink(1);
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -161,18 +244,21 @@ public final class QuickMineHandler {
         return true;
     }
 
-    /** Natural leaves of the felled tree; not counted as mined blocks and get no extra QuickMine hunger cost. */
-    private static void fellLeaves(ServerLevel level, ServerPlayer player, GameType mode, BlockPos startPos,
-                                   List<BlockPos> logs, QuickMineConfig.Settings config, boolean creative) {
+    /**
+     * Natural leaves of the felled tree; not counted as mined blocks and get no extra QuickMine hunger cost.
+     * @return the leaves' drops, still uncollected so saplings can be taken from them first
+     */
+    private static DropCollector fellLeaves(ServerLevel level, ServerPlayer player, GameType mode,
+                                            List<BlockPos> logs, QuickMineConfig.Settings config, boolean creative) {
         List<BlockPos> leaves = QuickMineScanner.findTreeLeaves(level, logs, MAX_LEAVES);
         leaves.removeIf(pos -> !QuickMineScanner.canAttemptBreak(player, level, pos, mode));
         if (leaves.isEmpty()) {
-            return;
+            return null;
         }
         DropCollector drops = new DropCollector(level, leaves);
         breakBlocks(level, player, leaves, state -> state.is(BlockTags.LEAVES),
                 config.protectTool && !creative, new ArrayList<>());
-        drops.collect(player, startPos, config);
+        return drops;
     }
 
     /** Finds the item and XP entities a batch of breaks spawned, with one entity query before and after. */
@@ -189,10 +275,51 @@ public final class QuickMineHandler {
             }
         }
 
+        private List<Entity> newDrops;
+
+        /** Entities spawned since construction; looked up once, after the batch of breaks. */
+        private List<Entity> newDrops() {
+            if (newDrops == null) {
+                newDrops = new ArrayList<>();
+                for (Entity entity : level.getEntities((Entity) null, area, DropCollector::isDrop)) {
+                    if (!existing.contains(entity.getUUID())) {
+                        newDrops.add(entity);
+                    }
+                }
+            }
+            return newDrops;
+        }
+
+        ItemStack peek(Predicate<ItemStack> wanted) {
+            for (Entity entity : newDrops()) {
+                if (entity instanceof ItemEntity item && !item.isRemoved() && wanted.test(item.getItem())) {
+                    return item.getItem();
+                }
+            }
+            return null;
+        }
+
+        /** Removes one matching item from the drops, e.g. a seed or sapling to replant. */
+        boolean take(Predicate<ItemStack> wanted) {
+            for (Entity entity : newDrops()) {
+                if (entity instanceof ItemEntity item && !item.isRemoved() && wanted.test(item.getItem())) {
+                    ItemStack rest = item.getItem().copy();
+                    rest.shrink(1);
+                    if (rest.isEmpty()) {
+                        item.discard();
+                    } else {
+                        item.setItem(rest);
+                    }
+                    return true;
+                }
+            }
+            return false;
+        }
+
         void collect(ServerPlayer player, BlockPos startPos, QuickMineConfig.Settings config) {
             Vec3 pile = Vec3.atCenterOf(startPos);
-            for (Entity entity : level.getEntities((Entity) null, area, DropCollector::isDrop)) {
-                if (existing.contains(entity.getUUID()) || entity.isRemoved()) {
+            for (Entity entity : newDrops()) {
+                if (entity.isRemoved()) {
                     continue;
                 }
                 if (entity instanceof ItemEntity item) {

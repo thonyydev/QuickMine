@@ -1,15 +1,21 @@
 package net.thonyy.quickmine.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import dev.architectury.event.EventResult;
+import dev.architectury.event.events.client.ClientRawInputEvent;
 import dev.architectury.event.events.client.ClientTickEvent;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.thonyy.quickmine.MiningShape;
 import net.thonyy.quickmine.QuickMine;
+import net.thonyy.quickmine.config.QuickMineClientConfig;
 import net.thonyy.quickmine.config.QuickMineConfig;
 import net.thonyy.quickmine.network.QuickMineNetworking;
+import net.thonyy.quickmine.network.QuickMinePreviewRules;
 import org.lwjgl.glfw.GLFW;
 
 public final class KeyBindings {
@@ -22,10 +28,15 @@ public final class KeyBindings {
     public static final KeyMapping CONFIG_KEY = new KeyMapping(
             "key.quickmine.config", InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_UNKNOWN, CATEGORY);
+    /** Unbound by default: scrolling while holding the activation key also cycles shapes. */
+    public static final KeyMapping SHAPE_KEY = new KeyMapping(
+            "key.quickmine.shape", InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_UNKNOWN, CATEGORY);
 
     private static final ActivationState ACTIVATION = new ActivationState();
     private static LocalPlayer previousPlayer;
     private static boolean sentState;
+    private static MiningShape sentShape = MiningShape.VEIN;
 
     public static void registerTickHandler() {
         ClientTickEvent.CLIENT_POST.register(client -> {
@@ -41,26 +52,68 @@ public final class KeyBindings {
                 QuickMineHud.clear();
                 QuickMineOutlineRenderer.clearServerRules();
             }
-            boolean supported = client.player != null && client.getConnection() != null
-                    && NetworkManager.canServerReceive(QuickMineNetworking.QUICKMINE_STATE);
+            boolean supported = isSupported(client);
             boolean canActivate = supported && client.screen == null
                     && client.isWindowActive() && client.player.isAlive() && !client.player.isSpectator();
+            while (SHAPE_KEY.consumeClick()) {
+                if (canActivate && shapesAvailable(client)) {
+                    cycleShape(client, 1);
+                }
+            }
             boolean clicked = false;
             while (QUICKMINE_KEY.consumeClick()) {
                 clicked = true;
             }
+            if (clicked && !supported && client.player != null && client.screen == null) {
+                // No QuickMine on the server, or a version with other channels: say why the key does nothing.
+                client.player.displayClientMessage(Component.translatable("message.quickmine.unavailable"), true);
+            }
             // Also catch quick taps that start and end between two client ticks.
             boolean currentState = ACTIVATION.update(
                     QUICKMINE_KEY.isDown(), clicked, canActivate, QuickMineConfig.isToggleMode());
-            if (currentState != sentState) {
+            MiningShape shape = QuickMineClientConfig.shape();
+            // A shape change while active is sent right away, so the next break already uses it.
+            if (currentState != sentState || (currentState && shape != sentShape)) {
+                boolean activeChanged = currentState != sentState;
                 sentState = currentState;
+                sentShape = shape;
                 if (supported) {
-                    QuickMineNetworking.sendState(currentState);
-                    client.player.displayClientMessage(Component.translatable(currentState
-                            ? "message.quickmine.enabled" : "message.quickmine.disabled"), true);
+                    QuickMineNetworking.sendState(currentState, shape);
+                    if (activeChanged) {
+                        client.player.displayClientMessage(Component.translatable(currentState
+                                ? "message.quickmine.enabled" : "message.quickmine.disabled"), true);
+                    }
                 }
             }
         });
+
+        // Scrolling while holding the activation key picks the shape instead of the hotbar slot.
+        ClientRawInputEvent.MOUSE_SCROLLED.register((client, amountX, amountY) -> {
+            if (amountY == 0 || client.screen != null || !QUICKMINE_KEY.isDown()
+                    || !isSupported(client) || !shapesAvailable(client)) {
+                return EventResult.pass();
+            }
+            cycleShape(client, amountY > 0 ? -1 : 1);
+            return EventResult.interruptFalse();
+        });
+    }
+
+    private static boolean isSupported(Minecraft client) {
+        return client.player != null && client.getConnection() != null
+                && NetworkManager.canServerReceive(QuickMineNetworking.QUICKMINE_STATE);
+    }
+
+    /** Shapes need the server's permission; until its rules arrive, only the vein is offered. */
+    static boolean shapesAvailable(Minecraft client) {
+        QuickMinePreviewRules rules = QuickMineOutlineRenderer.activeRules(client);
+        return rules != null && rules.allowShapes();
+    }
+
+    private static void cycleShape(Minecraft client, int steps) {
+        MiningShape shape = QuickMineClientConfig.shape().cycle(steps);
+        QuickMineClientConfig.setShape(shape);
+        client.player.displayClientMessage(Component.translatable("message.quickmine.shape",
+                Component.translatable(shape.translationKey())), true);
     }
 
     public static boolean isActive() {

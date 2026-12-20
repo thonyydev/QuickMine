@@ -16,8 +16,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.thonyy.quickmine.QuickMineScanner;
-import net.thonyy.quickmine.ToolProtection;
-import net.thonyy.quickmine.VeinMatcher;
+import net.thonyy.quickmine.QuickMinePlanner;
 import net.thonyy.quickmine.config.QuickMineConfig;
 import net.thonyy.quickmine.config.QuickMineClientConfig;
 import net.thonyy.quickmine.network.QuickMinePreviewRules;
@@ -51,6 +50,12 @@ public final class QuickMineOutlineRenderer {
         rulesConnection = null;
     }
 
+    /** Integrated server shares this config. Remote servers must explicitly provide their rules; null until then. */
+    public static QuickMinePreviewRules activeRules(Minecraft client) {
+        return client.hasSingleplayerServer() ? QuickMinePreviewRules.current()
+                : rulesConnection == client.getConnection() ? serverRules : null;
+    }
+
     public static void render(PoseStack poses, MultiBufferSource buffers, Camera camera,
                               BlockPos target, boolean translucentPass) {
         Minecraft client = Minecraft.getInstance();
@@ -79,28 +84,26 @@ public final class QuickMineOutlineRenderer {
             return;
         }
 
-        // Integrated server shares this config. Remote servers must explicitly provide their rules.
-        QuickMinePreviewRules rules = client.hasSingleplayerServer() ? QuickMinePreviewRules.current()
-                : rulesConnection == client.getConnection() ? serverRules : null;
-        if (rules == null || !rules.allows(targetState)) {
+        QuickMinePreviewRules rules = activeRules(client);
+        if (rules == null) {
             return;
         }
-        boolean creative = player.getAbilities().instabuild;
-        var held = player.getMainHandItem();
-        if (rules.requireCorrectTool() && !creative && !ToolProtection.isCorrectTool(held, targetState)) {
-            return;
-        }
-        var budget = new PreviewToolBudget(held, creative, rules.protectTool());
-        // Leaves cleared by tree felling are not previewed or counted.
-        List<BlockPos> blocks = QuickMineScanner.findConnectedBlocks(level, target,
-                VeinMatcher.forTarget(targetState, rules.matchVariants()).and(rules::allows), rules.maxBlocks(),
-                pos -> {
+        var budget = new PreviewToolBudget(player.getMainHandItem(), player.getAbilities().instabuild,
+                rules.protectTool());
+        // The server's planner, with the tool budget as stop rule. Leaves cleared by tree felling
+        // and replanted crops or saplings are not previewed.
+        QuickMinePlanner.Plan plan = QuickMinePlanner.plan(level, player, target, targetState, rules,
+                QuickMineClientConfig.shape(), pos -> {
                     if (!QuickMineScanner.canAttemptBreak(player, level, pos, mode)) {
                         return false;
                     }
                     budget.acceptBlock(level.getBlockState(pos).getDestroySpeed(level, pos));
                     return true;
                 }, budget::canContinue);
+        if (plan == null) {
+            return;
+        }
+        List<BlockPos> blocks = plan.blocks();
 
         // Share this scan with the HUD; never traverse a second time just to count blocks.
         previewCount = blocks.size();

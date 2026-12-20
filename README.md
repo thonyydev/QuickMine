@@ -11,6 +11,8 @@ A lightweight vein miner for Minecraft. Hold a key while mining and QuickMine br
 - **Tool protection:** the vein stops before your tool breaks.
 - **Ore variants together:** iron ore and deepslate iron ore are mined as one vein. Uses ore tags, so ores from other mods work too.
 - **Allowed blocks list:** block IDs and tags such as `#c:ores` or `#minecraft:logs`.
+- **Mining shapes:** besides the vein, dig a 3x3 tunnel, a staircase down or a flat layer (scroll while holding the key).
+- **Farming:** harvest and replant whole fields of grown crops; replant a sapling after felling a tree.
 - **Optional rules:** require the correct tool, fell whole trees (natural leaves included), XP and drops sent to the player, configurable hunger cost.
 - **Server-authoritative:** on a server, its rules apply to everyone. Claim mods, spawn protection and the world border are respected.
 - **Translations:** English, Portuguese (Brazil), Spanish, French, German, Russian, Chinese (Simplified), Japanese and Korean.
@@ -19,6 +21,7 @@ A lightweight vein miner for Minecraft. Hold a key while mining and QuickMine br
 
 | Minecraft | Loaders | Branch | Requires |
 |---|---|---|---|
+| 1.21.11 | Fabric, NeoForge | [`1.21.11`](../../tree/1.21.11) | Architectury API (+ Fabric API on Fabric) |
 | 1.21.10 | Fabric, NeoForge | [`1.21.10`](../../tree/1.21.10) | Architectury API (+ Fabric API on Fabric) |
 | 1.21.8 | Fabric, NeoForge | [`1.21.8`](../../tree/1.21.8) | Architectury API (+ Fabric API on Fabric) |
 | 1.20.1 | Fabric, Forge | [`1.20.1`](../../tree/1.20.1) | Architectury API (+ Fabric API on Fabric) |
@@ -42,6 +45,7 @@ Install the mod on both the client and the server. [Mod Menu](https://modrinth.c
 ## Usage
 
 - Hold **V** (rebindable under Options > Controls > Key Binds > QuickMine) and mine a block.
+- While holding the key, **scroll** to switch shapes: Vein, 3x3 Tunnel, Staircase Down, Flat Layer (1.21.11+).
 - `/quickmine status` shows the active rules; `/quickmine reload` (operators) reloads the config file.
 
 ## Configuration
@@ -54,12 +58,16 @@ Server rules live in `config/quickmine.json` and can also be edited in game (Mod
 | `toggleMode` | `false` | Press the key once to enable, again to disable. |
 | `protectTool` | `true` | Stop before the tool would break. |
 | `allowedBlocks` | `[]` | Block IDs or `#tags`; empty means all blocks. |
+| `deniedBlocks` | `[]` | Block IDs or `#tags` QuickMine never mines (1.21.11+). |
 | `requireCorrectTool` | `false` | Only start a vein with the right tool for the block. |
 | `matchVariants` | `true` | Mine related variants (e.g. deepslate ores) together. |
 | `fellTrees` | `false` | Also break the tree's natural leaves (uses tool durability). |
 | `collectXp` | `true` | Move experience orbs to the player. |
 | `dropsToInventory` | `true` | Put drops in the inventory; otherwise they gather at the first block. |
 | `exhaustionPerBlock` | `0.025` | Hunger exhaustion per extra block (0-1). |
+| `harvestCrops` | `true` | Harvest grown crops together and replant them (1.21.11+). |
+| `replantSaplings` | `true` | Plant a sapling where a felled tree stood (1.21.11+). |
+| `allowShapes` | `true` | Let players use the tunnel, staircase and layer shapes (1.21.11+). |
 
 Visual options (outline, counter, opacity) are per player in `config/quickmine-client.json`.
 

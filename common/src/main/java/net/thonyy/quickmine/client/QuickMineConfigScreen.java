@@ -85,6 +85,16 @@ public final class QuickMineConfigScreen extends Screen {
                 .bounds(secondColumn, top + 232, buttonWidth, 20).build());
     }
 
+    /** Tags are only known inside a world (and datapacks can add them), so only block ids are checked. */
+    static Component unknownBlockError(List<String> ids) {
+        for (String id : ids) {
+            if (!id.startsWith(BlockFilter.TAG_PREFIX) && !BuiltInRegistries.BLOCK.containsKey(Identifier.parse(id))) {
+                return Component.translatable("screen.quickmine.config.allowed_blocks.unknown", id);
+            }
+        }
+        return null;
+    }
+
     static boolean isServerControlled(Minecraft minecraft) {
         return minecraft.player != null && !minecraft.hasSingleplayerServer();
     }
@@ -118,12 +128,9 @@ public final class QuickMineConfigScreen extends Screen {
             return;
         }
         if (!serverControlled) {
-            for (String id : allowedBlocks) {
-                // Tags are only known inside a world (and datapacks can add them), so only block ids are checked.
-                if (!id.startsWith(BlockFilter.TAG_PREFIX) && !BuiltInRegistries.BLOCK.containsKey(Identifier.parse(id))) {
-                    errorMessage = Component.translatable("screen.quickmine.config.allowed_blocks.unknown", id);
-                    return;
-                }
+            errorMessage = unknownBlockError(allowedBlocks);
+            if (errorMessage != null) {
+                return;
             }
         }
         draft.maxBlocks = maxBlocks;

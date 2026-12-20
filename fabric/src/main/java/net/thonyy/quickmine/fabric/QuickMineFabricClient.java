@@ -22,6 +22,7 @@ public final class QuickMineFabricClient
 
         QuickMineClient.init();
         KeyMappingRegistry.register(KeyBindings.CONFIG_KEY);
+        KeyMappingRegistry.register(KeyBindings.SHAPE_KEY);
         WorldRenderEvents.START_MAIN.register(context -> QuickMineOutlineRenderer.beginFrame());
         // Fires once per frame, in the render pass (solid or translucent) that draws the target's outline.
         WorldRenderEvents.BEFORE_BLOCK_OUTLINE.register((context, outline) -> {

@@ -50,6 +50,7 @@ public final class QuickMineConfig {
                 }
                 loaded.maxBlocks = Math.clamp(loaded.maxBlocks, 1, 256);
                 loaded.allowedBlocks = normalizeBlockIds(loaded.allowedBlocks);
+                loaded.deniedBlocks = normalizeBlockIds(loaded.deniedBlocks);
                 loaded.exhaustionPerBlock = Float.isNaN(loaded.exhaustionPerBlock)
                         ? new Settings().exhaustionPerBlock
                         : Math.clamp(loaded.exhaustionPerBlock, 0.0F, MAX_EXHAUSTION_PER_BLOCK);
@@ -82,6 +83,7 @@ public final class QuickMineConfig {
             }
             Settings updated = settings.copy();
             updated.allowedBlocks = normalizeBlockIds(settings.allowedBlocks);
+            updated.deniedBlocks = normalizeBlockIds(settings.deniedBlocks);
             write(path, updated);
             data = updated;
             return true;
@@ -180,8 +182,25 @@ public final class QuickMineConfig {
         return List.copyOf(data.allowedBlocks);
     }
 
+    public static List<String> getDeniedBlocks() {
+        return List.copyOf(data.deniedBlocks);
+    }
+
+    public static boolean isHarvestCrops() {
+        return data.harvestCrops;
+    }
+
+    public static boolean isReplantSaplings() {
+        return data.replantSaplings;
+    }
+
+    public static boolean isAllowShapes() {
+        return data.allowShapes;
+    }
+
     public static boolean isBlockAllowed(BlockState state) {
-        return BlockFilter.allows(data.allowedBlocks, BuiltInRegistries.BLOCK.getKey(state.getBlock()), state::is);
+        return BlockFilter.allows(data.allowedBlocks, data.deniedBlocks,
+                BuiltInRegistries.BLOCK.getKey(state.getBlock()), state::is);
     }
 
     /** Field names are the JSON keys; missing keys keep these defaults so older files stay valid. */
@@ -196,6 +215,11 @@ public final class QuickMineConfig {
         public boolean collectXp = true;
         public boolean dropsToInventory = true;
         public float exhaustionPerBlock = 0.025F;
+        /** Never mined by QuickMine, even when allowedBlocks would allow them; they break normally. */
+        public List<String> deniedBlocks = new ArrayList<>();
+        public boolean harvestCrops = true;
+        public boolean replantSaplings = true;
+        public boolean allowShapes = true;
 
         Settings copy() {
             Settings copy = new Settings();
@@ -209,6 +233,10 @@ public final class QuickMineConfig {
             copy.collectXp = collectXp;
             copy.dropsToInventory = dropsToInventory;
             copy.exhaustionPerBlock = exhaustionPerBlock;
+            copy.deniedBlocks = deniedBlocks == null ? null : List.copyOf(deniedBlocks);
+            copy.harvestCrops = harvestCrops;
+            copy.replantSaplings = replantSaplings;
+            copy.allowShapes = allowShapes;
             return copy;
         }
     }

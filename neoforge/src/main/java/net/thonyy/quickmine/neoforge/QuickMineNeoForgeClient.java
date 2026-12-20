@@ -50,6 +50,7 @@ public final class QuickMineNeoForgeClient {
                 KeyBindings.QUICKMINE_KEY
         );
         event.register(KeyBindings.CONFIG_KEY);
+        event.register(KeyBindings.SHAPE_KEY);
     }
 
     private static void clientSetup(
