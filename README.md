@@ -2,6 +2,8 @@
 
 A lightweight vein miner for Minecraft. Hold a key while mining and QuickMine breaks the whole connected ore vein (or tree) at once, with a live outline showing exactly which blocks will go.
 
+![QuickMine previewing a diamond vein, then mining all of it at once](docs/media/hero.gif)
+
 **Download:** [CurseForge](https://www.curseforge.com/projects/1189025)
 
 ## Features
