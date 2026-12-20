@@ -15,14 +15,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(value = QuickMineHud.class, remap = false)
 abstract class QuickMineHudMixin {
-    @Inject(method = "lambda$register$0", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "render", at = @At("HEAD"), cancellable = true)
     private static void quickmineDemo$hide(CallbackInfo ci) {
         if (DemoClock.session() && !DemoDirector.showQuickMineHud()) {
             ci.cancel();
         }
     }
 
-    @Redirect(method = {"lambda$register$0", "show"},
+    @Redirect(method = {"render", "show"},
             at = @At(value = "INVOKE", target = "Ljava/lang/System;currentTimeMillis()J"))
     private static long quickmineDemo$recordedTime() {
         return DemoClock.millis();

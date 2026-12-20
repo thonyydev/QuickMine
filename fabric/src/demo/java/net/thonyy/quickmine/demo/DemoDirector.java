@@ -20,6 +20,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.thonyy.quickmine.client.KeyBindings;
 import net.thonyy.quickmine.client.QuickMineHud;
+import net.thonyy.quickmine.config.QuickMineClientConfig;
 import net.thonyy.quickmine.demo.mixin.MultiPlayerGameModeAccessor;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
@@ -236,6 +237,10 @@ public final class DemoDirector {
         LOGGER.info("[demo] Setting up {}", run.dirName());
         DemoHud.show(scene.hud);
         QuickMineHud.clear();
+        if (!QuickMineClientConfig.shapeHintShown()) {
+            // The one-time shape tip would land in whichever scene records first.
+            QuickMineClientConfig.markShapeHintShown();
+        }
         DemoClock.recordedMillis = -1;
 
         float[] start = scene.cameraAt(0);
