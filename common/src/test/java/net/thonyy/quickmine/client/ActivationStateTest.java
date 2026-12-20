@@ -1,5 +1,6 @@
 package net.thonyy.quickmine.client;
 
+import net.thonyy.quickmine.MiningShape;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -77,5 +78,21 @@ class ActivationStateTest {
     @Test void toggleModeAnnouncesBothStates() {
         assertEquals("message.quickmine.enabled", ActivationState.messageKey(true, true));
         assertEquals("message.quickmine.disabled", ActivationState.messageKey(false, true));
+    }
+
+    @Test void activeShapesStayOnTheHudLine() {
+        assertTrue(ActivationState.hudShowsShape(true, MiningShape.STAIRS, 60_000L));
+        assertTrue(ActivationState.hudShowsShape(true, MiningShape.TUNNEL, 0L));
+    }
+
+    @Test void veinIsShownOnTheSameLineOnlyRightAfterSwitchingToIt() {
+        assertTrue(ActivationState.hudShowsShape(true, MiningShape.VEIN, 0L));
+        assertTrue(ActivationState.hudShowsShape(true, MiningShape.VEIN, ActivationState.VEIN_LABEL_MILLIS - 1));
+        assertFalse(ActivationState.hudShowsShape(true, MiningShape.VEIN, ActivationState.VEIN_LABEL_MILLIS));
+    }
+
+    @Test void changesWhileInactiveAreNotOnTheHudLine() {
+        // Then KeyBindings shows the shape in the action bar instead.
+        assertFalse(ActivationState.hudShowsShape(false, MiningShape.LAYER, 0L));
     }
 }

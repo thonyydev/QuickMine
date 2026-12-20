@@ -114,4 +114,13 @@ class QuickMineClientConfigTest {
         assertEquals(net.thonyy.quickmine.MiningShape.STAIRS, QuickMineClientConfig.shape());
         assertFalse(QuickMineClientConfig.showOutline());
     }
+
+    @Test void shapeTipIsShownOnceAndRemembered() {
+        assertFalse(QuickMineClientConfig.shapeHintShown());
+        assertTrue(QuickMineClientConfig.markShapeHintShown(path));
+        // Other saves keep it, and it survives a reload.
+        assertTrue(QuickMineClientConfig.save(path, false, true, 60));
+        QuickMineClientConfig.load(path);
+        assertTrue(QuickMineClientConfig.shapeHintShown());
+    }
 }

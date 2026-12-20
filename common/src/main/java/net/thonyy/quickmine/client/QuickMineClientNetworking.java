@@ -14,7 +14,9 @@ public final class QuickMineClientNetworking {
         NetworkManager.registerReceiver(NetworkManager.Side.S2C,
                 QuickMineResultPayload.TYPE, QuickMineResultPayload.STREAM_CODEC,
                 (payload, context) -> context.queue(() -> QuickMineHud.show(
-                        Component.translatable("message.quickmine.blocks_mined", payload.blocks()))));
+                        Component.translatable(
+                                "message.quickmine.blocks_mined." + (payload.blocks() == 1 ? "one" : "many"),
+                                payload.blocks()))));
     }
 
     private QuickMineClientNetworking() {

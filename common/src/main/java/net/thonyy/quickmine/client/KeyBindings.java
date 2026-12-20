@@ -7,6 +7,7 @@ import dev.architectury.event.events.client.ClientTickEvent;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.toasts.TutorialToast;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -37,6 +38,8 @@ public final class KeyBindings {
     private static LocalPlayer previousPlayer;
     private static boolean sentState;
     private static MiningShape sentShape = MiningShape.VEIN;
+
+    private static final int SHAPE_HINT_MILLIS = 8000;
 
     public static void registerTickHandler() {
         ClientTickEvent.CLIENT_POST.register(client -> {
@@ -85,6 +88,14 @@ public final class KeyBindings {
                     }
                 }
             }
+            // Once ever, the first time shapes are usable, say how to switch them, as a vanilla tutorial toast.
+            if (currentState && !QuickMineClientConfig.shapeHintShown() && shapesAvailable(client)) {
+                QuickMineClientConfig.markShapeHintShown();
+                client.getToastManager().addToast(new TutorialToast(client.font, TutorialToast.Icons.MOUSE,
+                        Component.translatable("message.quickmine.shape_hint.title"),
+                        Component.translatable("message.quickmine.shape_hint", QUICKMINE_KEY.getTranslatedKeyMessage()),
+                        false, SHAPE_HINT_MILLIS));
+            }
         });
 
         // Scrolling while holding the activation key picks the shape instead of the hotbar slot.
@@ -112,8 +123,11 @@ public final class KeyBindings {
     private static void cycleShape(Minecraft client, int steps) {
         MiningShape shape = QuickMineClientConfig.shape().cycle(steps);
         QuickMineClientConfig.setShape(shape);
-        client.player.displayClientMessage(Component.translatable("message.quickmine.shape",
-                Component.translatable(shape.translationKey())), true);
+        QuickMineHud.shapeChanged();
+        if (!ActivationState.hudShowsShape(isActive(), shape, 0L)) {
+            client.player.displayClientMessage(Component.translatable("message.quickmine.shape",
+                    Component.translatable(shape.translationKey())), true);
+        }
     }
 
     public static boolean isActive() {

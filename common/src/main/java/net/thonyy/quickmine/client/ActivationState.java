@@ -1,5 +1,7 @@
 package net.thonyy.quickmine.client;
 
+import net.thonyy.quickmine.MiningShape;
+
 /** Tracks press edges so holding the activation key never repeatedly toggles it. */
 public final class ActivationState {
     private boolean active;
@@ -35,6 +37,17 @@ public final class ActivationState {
             return null;
         }
         return active ? "message.quickmine.enabled" : "message.quickmine.disabled";
+    }
+
+    /** How long the HUD keeps showing "Vein" after switching back to it. */
+    public static final long VEIN_LABEL_MILLIS = 2000L;
+
+    /**
+     * Whether the HUD line shows the current shape: while active, always for the fixed shapes and briefly
+     * after switching to the default vein. A change made while inactive (shape key) goes to the action bar.
+     */
+    public static boolean hudShowsShape(boolean active, MiningShape shape, long millisSinceChange) {
+        return active && (shape != MiningShape.VEIN || millisSinceChange < VEIN_LABEL_MILLIS);
     }
 
     public boolean isActive() {

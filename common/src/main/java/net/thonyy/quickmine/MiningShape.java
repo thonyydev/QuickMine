@@ -9,7 +9,7 @@ import java.util.Locale;
 
 /** What a QuickMine break covers. VEIN follows the ore; the others are fixed shapes around the target. */
 public enum MiningShape {
-    VEIN, TUNNEL, STAIRS, LAYER;
+    VEIN, TUNNEL, STAIRS, STAIRS_UP, LAYER;
 
     private static final MiningShape[] VALUES = values();
 
@@ -40,7 +40,7 @@ public enum MiningShape {
      * At most {@code max} positions, so a cut keeps whole tunnel slices and staircase steps first.
      *
      * @param look   direction the player looks along; tunnels go that way (down makes a shaft)
-     * @param facing horizontal direction the player faces; the staircase descends that way
+     * @param facing horizontal direction the player faces; staircases go that way (down or up)
      */
     public List<BlockPos> positions(BlockPos target, Direction look, Direction facing, int max) {
         List<BlockPos> positions = new ArrayList<>();
@@ -67,10 +67,12 @@ public enum MiningShape {
                     }
                 }
             }
-            case STAIRS -> {
-                // Each step is one block forward and one down, three blocks tall so the player can walk it.
+            case STAIRS, STAIRS_UP -> {
+                // Each step is one block forward and one down (or up), three blocks tall so the player can
+                // walk it. Going up, the block under each step stays as its floor.
+                int rise = this == STAIRS_UP ? 1 : -1;
                 for (int step = 0; positions.size() < max; step++) {
-                    BlockPos base = target.relative(facing, step).below(step);
+                    BlockPos base = target.relative(facing, step).above(rise * step);
                     for (int height = 0; height < 3 && positions.size() < max; height++) {
                         positions.add(base.above(height));
                     }

@@ -106,6 +106,28 @@ public final class QuickMineClientConfig {
         }
     }
 
+    /** Whether the one-time tip about scrolling to change the shape was already shown. */
+    public static boolean shapeHintShown() {
+        return settings.shapeHintShown;
+    }
+
+    public static boolean markShapeHintShown() {
+        return markShapeHintShown(configFile());
+    }
+
+    static boolean markShapeHintShown(Path path) {
+        try {
+            var updated = settings.copy();
+            updated.shapeHintShown = true;
+            write(path, updated);
+            settings = updated;
+            return true;
+        } catch (Exception e) {
+            System.err.println("[QuickMine] Failed to save client config: " + e.getMessage());
+            return false;
+        }
+    }
+
     public static boolean showOutline() {
         return settings.showOutline;
     }
@@ -128,6 +150,7 @@ public final class QuickMineClientConfig {
         boolean showPreviewCount = true;
         int outlineOpacity = 40;
         String shape = MiningShape.VEIN.name();
+        boolean shapeHintShown = false;
 
         Settings copy() {
             var copy = new Settings();
@@ -135,6 +158,7 @@ public final class QuickMineClientConfig {
             copy.showPreviewCount = showPreviewCount;
             copy.outlineOpacity = outlineOpacity;
             copy.shape = shape;
+            copy.shapeHintShown = shapeHintShown;
             return copy;
         }
     }

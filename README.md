@@ -11,7 +11,7 @@ A lightweight vein miner for Minecraft. Hold a key while mining and QuickMine br
 - **Tool protection:** the vein stops before your tool breaks.
 - **Ore variants together:** iron ore and deepslate iron ore are mined as one vein. Uses ore tags, so ores from other mods work too.
 - **Allowed blocks list:** block IDs and tags such as `#c:ores` or `#minecraft:logs`.
-- **Mining shapes:** besides the vein, dig a 3x3 tunnel, a staircase down or a flat layer (scroll while holding the key).
+- **Mining shapes:** besides the vein, dig a 3x3 tunnel, a staircase down or up, or a flat layer (scroll while holding the key).
 - **Farming:** harvest and replant whole fields of grown crops; replant a sapling after felling a tree.
 - **Optional rules:** require the correct tool, fell whole trees (natural leaves included), XP and drops sent to the player, configurable hunger cost.
 - **Server-authoritative:** on a server, its rules apply to everyone. Claim mods, spawn protection and the world border are respected.
@@ -45,7 +45,7 @@ Install the mod on both the client and the server. [Mod Menu](https://modrinth.c
 ## Usage
 
 - Hold **V** (rebindable under Options > Controls > Key Binds > QuickMine) and mine a block.
-- While holding the key, **scroll** to switch shapes: Vein, 3x3 Tunnel, Staircase Down, Flat Layer (1.21.11+).
+- While holding the key, **scroll** to switch shapes: Vein, 3x3 Tunnel, Staircase Down, Staircase Up, Flat Layer (1.21.11+).
 - `/quickmine status` shows the active rules; `/quickmine reload` (operators) reloads the config file.
 
 ## Configuration

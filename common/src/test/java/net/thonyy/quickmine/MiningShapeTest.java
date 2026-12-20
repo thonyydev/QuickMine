@@ -50,6 +50,24 @@ class MiningShapeTest {
                 TARGET.south(2).below(2), TARGET.south(2).below(), TARGET.south(2)), stairs);
     }
 
+    @Test void staircaseUpGoesOneForwardAndOneUpPerStep() {
+        List<BlockPos> stairs = MiningShape.STAIRS_UP.positions(TARGET, Direction.NORTH, Direction.SOUTH, 9);
+        assertEquals(List.of(
+                TARGET, TARGET.above(), TARGET.above(2),
+                TARGET.south().above(), TARGET.south().above(2), TARGET.south().above(3),
+                TARGET.south(2).above(2), TARGET.south(2).above(3), TARGET.south(2).above(4)), stairs);
+        // The floor of each step is left in place.
+        assertFalse(stairs.contains(TARGET.south()));
+        assertFalse(stairs.contains(TARGET.south(2).above()));
+    }
+
+    @Test void shapesCycleInMenuOrder() {
+        assertEquals(MiningShape.STAIRS_UP, MiningShape.STAIRS.cycle(1));
+        assertEquals(MiningShape.LAYER, MiningShape.STAIRS_UP.cycle(1));
+        assertEquals(MiningShape.STAIRS_UP, MiningShape.byName("stairs_up"));
+        assertEquals("shape.quickmine.stairs_up", MiningShape.STAIRS_UP.translationKey());
+    }
+
     @Test void layerIsTheLargestCenteredOddSquare() {
         List<BlockPos> layer = MiningShape.LAYER.positions(TARGET, Direction.DOWN, Direction.NORTH, 64);
         assertEquals(49, layer.size());
