@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in QuickMine does not work as expected
+labels: [bug]
+body:
+  - type: input
+    id: minecraft
+    attributes:
+      label: Minecraft version
+      placeholder: e.g. 1.21.10
+    validations:
+      required: true
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Mod loader
+      options: [Fabric, NeoForge, Forge]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: QuickMine version
+      placeholder: e.g. 0.5.1
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log or crash report
+      description: Paste a link (e.g. mclo.gs) or the relevant part of logs/latest.log.
