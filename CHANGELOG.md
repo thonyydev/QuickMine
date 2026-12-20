@@ -11,3 +11,4 @@
 - A one-time tip (a tutorial toast, like vanilla's) explains how to switch shapes the first time you use QuickMine where shapes are allowed; the visual settings screen mentions it too.
 - In hold mode, pressing and releasing the key no longer flashes "QuickMine Enabled/Disabled" (the preview already shows it) or replaces other messages such as the Tool Protection notice. Toggle mode still announces both.
 - Pressing the QuickMine key on a server without QuickMine (or with a version that can't talk to yours) now says so instead of doing nothing. Mixing 0.5 and 0.6 between client and server never disconnects; QuickMine just stays off.
+- Mod Menu and the NeoForge mod list now link to the GitHub repository and its issues page.
