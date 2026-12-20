@@ -6,4 +6,5 @@
 - Sapling replanting: after cutting down a tree, a sapling is planted where the trunk stood, taken from the tree's drops or a matching one from your inventory.
 - New blocked blocks list (`deniedBlocks`): IDs or tags that QuickMine never mines, e.g. spawners.
 - New server rules in `quickmine.json`: `harvestCrops`, `replantSaplings`, `allowShapes` and `deniedBlocks`, also in the Advanced screen and in `/quickmine status`.
+- In hold mode, pressing and releasing the key no longer flashes "QuickMine Enabled/Disabled" (the preview already shows it) or replaces other messages such as the Tool Protection notice. Toggle mode still announces both.
 - Pressing the QuickMine key on a server without QuickMine (or with a version that can't talk to yours) now says so instead of doing nothing. Mixing 0.5 and 0.6 between client and server never disconnects; QuickMine just stays off.

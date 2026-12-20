@@ -79,9 +79,9 @@ public final class KeyBindings {
                 sentShape = shape;
                 if (supported) {
                     QuickMineNetworking.sendState(currentState, shape);
-                    if (activeChanged) {
-                        client.player.displayClientMessage(Component.translatable(currentState
-                                ? "message.quickmine.enabled" : "message.quickmine.disabled"), true);
+                    String message = ActivationState.messageKey(currentState, QuickMineConfig.isToggleMode());
+                    if (activeChanged && message != null) {
+                        client.player.displayClientMessage(Component.translatable(message), true);
                     }
                 }
             }

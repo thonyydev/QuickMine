@@ -68,4 +68,14 @@ class ActivationStateTest {
         assertFalse(state.update(false, false, true, true));
         assertTrue(state.update(true, false, true, true));
     }
+
+    @Test void holdModeShowsNoEnabledOrDisabledMessage() {
+        assertNull(ActivationState.messageKey(true, false));
+        assertNull(ActivationState.messageKey(false, false));
+    }
+
+    @Test void toggleModeAnnouncesBothStates() {
+        assertEquals("message.quickmine.enabled", ActivationState.messageKey(true, true));
+        assertEquals("message.quickmine.disabled", ActivationState.messageKey(false, true));
+    }
 }
