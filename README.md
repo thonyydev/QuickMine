@@ -15,10 +15,13 @@ A lightweight vein miner for Minecraft. Hold a key while mining and QuickMine br
 - **Server-authoritative:** on a server, its rules apply to everyone. Claim mods, spawn protection and the world border are respected.
 - **Translations:** English, Portuguese (Brazil), Spanish, French, German, Russian, Chinese (Simplified), Japanese and Korean.
 
+> **Newer:** QuickMine 0.6.0 for Minecraft 1.21.11 adds mining shapes (tunnel, staircases, layer), crop harvesting and sapling replanting. See the [`1.21.11`](../../tree/1.21.11) branch.
+
 ## Supported versions
 
 | Minecraft | Loaders | Branch | Requires |
 |---|---|---|---|
+| 1.21.11 | Fabric, NeoForge | [`1.21.11`](../../tree/1.21.11) | Architectury API (+ Fabric API on Fabric) |
 | 1.21.10 | Fabric, NeoForge | [`1.21.10`](../../tree/1.21.10) | Architectury API (+ Fabric API on Fabric) |
 | 1.21.8 | Fabric, NeoForge | [`1.21.8`](../../tree/1.21.8) | Architectury API (+ Fabric API on Fabric) |
 | 1.20.1 | Fabric, Forge | [`1.20.1`](../../tree/1.20.1) | Architectury API (+ Fabric API on Fabric) |
