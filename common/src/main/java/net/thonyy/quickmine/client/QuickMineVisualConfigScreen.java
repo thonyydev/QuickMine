@@ -1,6 +1,6 @@
 package net.thonyy.quickmine.client;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
@@ -64,13 +64,13 @@ public final class QuickMineVisualConfigScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, top, 0xFFFFFFFF);
-        graphics.drawWordWrap(font, Component.translatable("screen.quickmine.visual.description"),
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        graphics.centeredText(font, title, width / 2, top, 0xFFFFFFFF);
+        graphics.textWithWordWrap(font, Component.translatable("screen.quickmine.visual.description"),
                 (width - contentWidth) / 2, top + 120, contentWidth, 0xFFAAAAAA);
         if (error != null) {
-            graphics.drawWordWrap(font, error, (width - contentWidth) / 2, top + 158, contentWidth, 0xFFFF5555);
+            graphics.textWithWordWrap(font, error, (width - contentWidth) / 2, top + 158, contentWidth, 0xFFFF5555);
         }
     }
 

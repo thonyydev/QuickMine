@@ -21,7 +21,7 @@ public final class VeinMatcher {
         if (!matchVariants) {
             return state -> state.getBlock() == block;
         }
-        List<TagKey<Block>> groups = target.getTags().filter(tag -> isVariantTag(tag.location())).toList();
+        List<TagKey<Block>> groups = target.tags().filter(tag -> isVariantTag(tag.location())).toList();
         if (groups.isEmpty()) {
             return state -> state.getBlock() == block;
         }

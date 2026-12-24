@@ -35,7 +35,7 @@ final class DemoHud {
                 Identifier id = (Identifier) field.get(null);
                 HudElementRegistry.replaceElement(id, original -> (graphics, deltaTracker) -> {
                     if (!DemoClock.session() || shown.contains(group)) {
-                        original.render(graphics, deltaTracker);
+                        original.extractRenderState(graphics, deltaTracker);
                     }
                 });
             } catch (IllegalAccessException e) {

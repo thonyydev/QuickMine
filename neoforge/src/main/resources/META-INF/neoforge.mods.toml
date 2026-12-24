@@ -11,27 +11,27 @@ authors = "Thonyy"
 description = '''
 QuickMine is a lightweight vein miner mod that lets you quickly break connected ore veins by holding a configurable key while mining.
 '''
-logoFile="assets/quickmine/icon.png"
+iconFile="assets/quickmine/icon.png"
 displayURL = "https://github.com/thonyydev/QuickMine"
 
 [[dependencies.quickmine]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.11.48,)"
+versionRange = "[26.1.2.130,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.quickmine]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.11,1.21.12)"
+versionRange = "[26.1.2,26.2)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.quickmine]]
 modId = "architectury"
 type = "required"
-versionRange = "[19.0.1,)"
+versionRange = "[20.2.20,)"
 ordering = "AFTER"
 side = "BOTH"
 

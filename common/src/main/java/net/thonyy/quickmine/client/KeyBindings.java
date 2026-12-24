@@ -69,7 +69,7 @@ public final class KeyBindings {
             }
             if (clicked && !supported && client.player != null && client.screen == null) {
                 // No QuickMine on the server, or a version with other channels: say why the key does nothing.
-                client.player.displayClientMessage(Component.translatable("message.quickmine.unavailable"), true);
+                client.player.sendOverlayMessage(Component.translatable("message.quickmine.unavailable"));
             }
             // Also catch quick taps that start and end between two client ticks.
             boolean currentState = ACTIVATION.update(
@@ -84,7 +84,7 @@ public final class KeyBindings {
                     QuickMineNetworking.sendState(currentState, shape);
                     String message = ActivationState.messageKey(currentState, QuickMineConfig.isToggleMode());
                     if (activeChanged && message != null) {
-                        client.player.displayClientMessage(Component.translatable(message), true);
+                        client.player.sendOverlayMessage(Component.translatable(message));
                     }
                 }
             }
@@ -125,8 +125,8 @@ public final class KeyBindings {
         QuickMineClientConfig.setShape(shape);
         QuickMineHud.shapeChanged();
         if (!ActivationState.hudShowsShape(isActive(), shape, 0L)) {
-            client.player.displayClientMessage(Component.translatable("message.quickmine.shape",
-                    Component.translatable(shape.translationKey())), true);
+            client.player.sendOverlayMessage(Component.translatable("message.quickmine.shape",
+                    Component.translatable(shape.translationKey())));
         }
     }
 

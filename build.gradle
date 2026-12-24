@@ -1,5 +1,5 @@
 plugins {
-    id 'dev.architectury.loom' version '1.17-SNAPSHOT' apply false
+    id 'dev.architectury.loom-no-remap' version '1.17-SNAPSHOT' apply false
     id 'architectury-plugin' version '3.5-SNAPSHOT'
     id 'com.gradleup.shadow' version '9.4.3' apply false
     id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
@@ -38,7 +38,9 @@ publishMods {
 
     def loader = { target, shared, String id, String name ->
         target.from(shared)
-        target.file(project(":$id"))
+        // The shaded jar is the release jar (26.1 is unobfuscated, so there is no remapJar).
+        // Resolved lazily: the loader projects are configured after this file.
+        target.file.set(provider { project(":$id").tasks.named('shadowJar').get().archiveFile.get() })
         target.modLoaders.add(id)
         target.version = "${project.version}-$id"
         target.displayName = "${rootProject.mod_name} ${rootProject.mod_version} ($name ${rootProject.minecraft_version})"
@@ -67,7 +69,7 @@ allprojects {
 }
 
 subprojects {
-    apply plugin: 'dev.architectury.loom'
+    apply plugin: 'dev.architectury.loom-no-remap'
     apply plugin: 'architectury-plugin'
     apply plugin: 'maven-publish'
 
@@ -83,13 +85,9 @@ subprojects {
         }
     }
 
-    loom {
-        silentMojangMappingsLicense()
-    }
-
+    // Minecraft 26.1 ships unobfuscated, so there are no mappings and nothing is remapped.
     dependencies {
-        minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
-        mappings loom.officialMojangMappings()
+        minecraft "com.mojang:minecraft:$rootProject.minecraft_version"
     }
 
     java {
@@ -98,12 +96,12 @@ subprojects {
         // If you remove this line, sources will not be generated.
         withSourcesJar()
 
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
+        sourceCompatibility = JavaVersion.VERSION_25
+        targetCompatibility = JavaVersion.VERSION_25
     }
 
     tasks.withType(JavaCompile).configureEach {
-        it.options.release = 21
+        it.options.release = 25
     }
 
     // Configure Maven publishing.
@@ -127,3 +125,5 @@ subprojects {
 
 // Never publish a build whose tests fail.
 tasks.matching { it.name ==~ /publish(Curseforge|Modrinth).+/ }.configureEach { dependsOn ':common:test' }
+tasks.matching { it.name ==~ /publish(Curseforge|Modrinth)Fabric/ }.configureEach { dependsOn ':fabric:shadowJar' }
+tasks.matching { it.name ==~ /publish(Curseforge|Modrinth)NeoForge/ }.configureEach { dependsOn ':neoforge:shadowJar' }

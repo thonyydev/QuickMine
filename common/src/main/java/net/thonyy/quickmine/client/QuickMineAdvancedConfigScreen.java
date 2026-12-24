@@ -1,6 +1,6 @@
 package net.thonyy.quickmine.client;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
@@ -92,17 +92,17 @@ public final class QuickMineAdvancedConfigScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, top, 0xFFFFFFFF);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        graphics.centeredText(font, title, width / 2, top, 0xFFFFFFFF);
         if (!serverControlled) {
-            graphics.drawCenteredString(font, Component.translatable("screen.quickmine.advanced.denied_blocks"),
+            graphics.centeredText(font, Component.translatable("screen.quickmine.advanced.denied_blocks"),
                     width / 2, top + 120, 0xFFFFFFFF);
         }
         Component notice = errorMessage != null ? errorMessage : Component.translatable(serverControlled
                 ? "screen.quickmine.config.server_controlled" : "screen.quickmine.advanced.description");
         int color = errorMessage != null ? 0xFFFF5555 : serverControlled ? 0xFFFFDD55 : 0xFFAAAAAA;
-        graphics.drawWordWrap(font, notice, (width - contentWidth) / 2, top + 160, contentWidth, color);
+        graphics.textWithWordWrap(font, notice, (width - contentWidth) / 2, top + 160, contentWidth, color);
     }
 
     @Override

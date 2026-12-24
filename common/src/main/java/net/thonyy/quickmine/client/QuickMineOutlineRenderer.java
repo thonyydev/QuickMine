@@ -2,10 +2,10 @@ package net.thonyy.quickmine.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.ShapeRenderer;
@@ -80,7 +80,8 @@ public final class QuickMineOutlineRenderer {
         }
         var targetState = level.getBlockState(target);
         if (targetState.isAir()
-                || ItemBlockRenderTypes.getChunkRenderType(targetState).sortOnUpload() != translucentPass) {
+                || client.getModelManager().getBlockStateModelSet().get(targetState)
+                        .hasMaterialFlag(BakedQuad.FLAG_TRANSLUCENT) != translucentPass) {
             return;
         }
 

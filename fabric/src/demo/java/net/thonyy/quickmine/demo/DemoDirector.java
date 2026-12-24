@@ -3,7 +3,7 @@ package net.thonyy.quickmine.demo;
 import com.google.gson.GsonBuilder;
 import com.mojang.blaze3d.platform.Window;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.CloudStatus;
 import net.minecraft.client.InactivityFpsLimit;
 import net.minecraft.client.KeyMapping;
@@ -363,7 +363,7 @@ public final class DemoDirector {
             KeyMapping key = key(minecraft, action.press);
             HELD.add(action.press);
             // isDown() for holding, plus a click because the handlers also read consumeClick().
-            KeyMapping.click(KeyBindingHelper.getBoundKeyOf(key));
+            KeyMapping.click(KeyMappingHelper.getBoundKeyOf(key));
             key.setDown(true);
             if (action.press.equals("attack") && minecraft.hitResult != null
                     && minecraft.hitResult.getType() == HitResult.Type.BLOCK) {
@@ -438,7 +438,7 @@ public final class DemoDirector {
         options.onboardAccessibility = false;
         options.skipMultiplayerWarning = true;
         options.save();
-        minecraft.resizeDisplay();
+        minecraft.resizeGui();
     }
 
     /** The framebuffer must be exactly 1280x720; Windows display scaling can change the window size. */

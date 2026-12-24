@@ -12,7 +12,6 @@ import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.WorldDimensions;
 import net.minecraft.world.level.levelgen.WorldOptions;
@@ -29,8 +28,9 @@ public final class DemoWorlds {
 
     public static void create(Minecraft minecraft, String id) {
         DemoDirector.LOGGER.info("[demo] Creating world '{}'", id);
-        LevelSettings settings = new LevelSettings(id, GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
-                new GameRules(WorldDataConfiguration.DEFAULT.enabledFeatures()), WorldDataConfiguration.DEFAULT);
+        LevelSettings settings = new LevelSettings(id, GameType.CREATIVE,
+                new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true,
+                WorldDataConfiguration.DEFAULT);
         minecraft.createWorldOpenFlows().createFreshLevel(id, settings, new WorldOptions(SEED, false, false),
                 DemoWorlds::dimensions, new TitleScreen());
     }

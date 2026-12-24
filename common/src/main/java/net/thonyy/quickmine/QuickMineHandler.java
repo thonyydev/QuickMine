@@ -226,7 +226,7 @@ public final class QuickMineHandler {
             ItemStack toolBefore = player.getMainHandItem();
 
             if (protectTool && ToolProtection.wouldBreak(toolBefore)) {
-                player.displayClientMessage(Component.translatable("message.quickmine.tool_protected"), true);
+                player.sendOverlayMessage(Component.translatable("message.quickmine.tool_protected"));
                 return false;
             }
 

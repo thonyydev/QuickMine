@@ -1,9 +1,7 @@
 package net.thonyy.quickmine;
 
-import net.minecraft.SharedConstants;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.Bootstrap;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.CropBlock;
@@ -19,8 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CropHarvestTest {
     @BeforeAll static void initializeMinecraft() {
-        SharedConstants.tryDetectVersion();
-        Bootstrap.bootStrap();
+        net.thonyy.quickmine.TestMinecraft.init();
     }
 
     @Test void onlyFullyGrownCropsAreHarvested() {

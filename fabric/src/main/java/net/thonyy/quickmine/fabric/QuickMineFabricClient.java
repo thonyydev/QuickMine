@@ -6,7 +6,7 @@ import net.minecraft.client.KeyMapping;
 import net.thonyy.quickmine.client.KeyBindings;
 import net.thonyy.quickmine.client.QuickMineClient;
 import net.thonyy.quickmine.client.QuickMineOutlineRenderer;
-import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 
 public final class QuickMineFabricClient
@@ -23,10 +23,10 @@ public final class QuickMineFabricClient
         QuickMineClient.init();
         KeyMappingRegistry.register(KeyBindings.CONFIG_KEY);
         KeyMappingRegistry.register(KeyBindings.SHAPE_KEY);
-        WorldRenderEvents.START_MAIN.register(context -> QuickMineOutlineRenderer.beginFrame());
+        LevelRenderEvents.START_MAIN.register(context -> QuickMineOutlineRenderer.beginFrame());
         // Fires once per frame, in the render pass (solid or translucent) that draws the target's outline.
-        WorldRenderEvents.BEFORE_BLOCK_OUTLINE.register((context, outline) -> {
-            QuickMineOutlineRenderer.render(context.matrices(), context.consumers(),
+        LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register((context, outline) -> {
+            QuickMineOutlineRenderer.render(context.poseStack(), context.bufferSource(),
                     Minecraft.getInstance().gameRenderer.getMainCamera(), outline.pos(), outline.isTranslucent());
             return true;
         });

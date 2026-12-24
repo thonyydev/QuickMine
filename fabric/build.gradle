@@ -25,21 +25,21 @@ configurations {
 }
 
 dependencies {
-    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+    implementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
 
     // Fabric API. This is technically optional, but you probably want it anyway.
-    modImplementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
+    implementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
 
     // Architectury API. This is optional, and you can comment it out if you don't need it.
-    modImplementation "dev.architectury:architectury-fabric:$rootProject.architectury_api_version"
+    implementation "dev.architectury:architectury-fabric:$rootProject.architectury_api_version"
 
-    common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
+    common(project(path: ':common')) { transitive = false }
     shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
 
 
-    modLocalRuntime "com.terraformersmc:modmenu:${rootProject.modmenu_version}"
+    localRuntime "com.terraformersmc:modmenu:${rootProject.modmenu_version}"
 
-    modCompileOnly "com.terraformersmc:modmenu:${rootProject.modmenu_version}"
+    compileOnly "com.terraformersmc:modmenu:${rootProject.modmenu_version}"
 }
 
 processResources {
@@ -50,17 +50,19 @@ processResources {
     }
 }
 
+jar {
+    archiveClassifier = 'raw'
+}
+
 shadowJar {
     configurations = [project.configurations.shadowBundle]
-    archiveClassifier = 'dev-shadow'
+    archiveClassifier = null
 }
 
-remapJar {
-    inputFile.set shadowJar.archiveFile
-}
+assemble.dependsOn shadowJar
 
 // Dev-only demo recorder (tools/demo/record.ps1). The demo source set is only on the runDemo classpath;
-// shadowJar/remapJar/sourcesJar package the main source set, so nothing from it reaches the release jar.
+// shadowJar/sourcesJar package the main source set, so nothing from it reaches the release jar.
 sourceSets {
     demo {
         compileClasspath += main.compileClasspath + main.output

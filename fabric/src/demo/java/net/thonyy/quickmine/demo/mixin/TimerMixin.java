@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** While recording, the client runs exactly the ticks the recorder asks for, at a fixed partial tick. */
 @Mixin(targets = "net.minecraft.client.DeltaTracker$Timer")
 abstract class TimerMixin {
-    @Inject(method = "advanceTime", at = @At("RETURN"), cancellable = true)
-    private void quickmineDemo$lockstep(long time, boolean advanceGameTime, CallbackInfoReturnable<Integer> cir) {
+    @Inject(method = "advanceGameTime", at = @At("RETURN"), cancellable = true)
+    private void quickmineDemo$lockstep(long time, CallbackInfoReturnable<Integer> cir) {
         if (DemoClock.locked()) {
             cir.setReturnValue(DemoDirector.onAdvanceTime());
         }

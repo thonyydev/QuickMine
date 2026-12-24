@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /** Recipe and tutorial toasts would pop up over the scene. */
 @Mixin(ToastManager.class)
 abstract class ToastManagerMixin {
-    @Inject(method = "render", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
     private void quickmineDemo$hideToasts(CallbackInfo ci) {
         if (DemoClock.session()) {
             ci.cancel();

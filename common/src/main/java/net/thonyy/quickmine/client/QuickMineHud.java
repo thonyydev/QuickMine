@@ -3,7 +3,7 @@ package net.thonyy.quickmine.client;
 import dev.architectury.event.events.client.ClientGuiEvent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.thonyy.quickmine.MiningShape;
@@ -29,7 +29,7 @@ public final class QuickMineHud {
         ClientGuiEvent.RENDER_HUD.register((graphics, deltaTracker) -> render(graphics));
     }
 
-    private static void render(GuiGraphics graphics) {
+    private static void render(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.options.hideGui) {
             return;
@@ -80,8 +80,8 @@ public final class QuickMineHud {
         return line.getSiblings().isEmpty() ? null : line;
     }
 
-    private static void drawCentered(Minecraft minecraft, GuiGraphics graphics, Component text, int color) {
-        graphics.drawString(minecraft.font, text,
+    private static void drawCentered(Minecraft minecraft, GuiGraphicsExtractor graphics, Component text, int color) {
+        graphics.text(minecraft.font, text,
                 (minecraft.getWindow().getGuiScaledWidth() - minecraft.font.width(text)) / 2,
                 minecraft.getWindow().getGuiScaledHeight() - LINE_OFFSET, color, true);
     }

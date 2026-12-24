@@ -1,7 +1,7 @@
 package net.thonyy.quickmine.client;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
@@ -143,19 +143,19 @@ public final class QuickMineConfigScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, top, 0xFFFFFFFF);
-        graphics.drawCenteredString(font, Component.translatable("screen.quickmine.config.max_blocks.description"),
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        graphics.centeredText(font, title, width / 2, top, 0xFFFFFFFF);
+        graphics.centeredText(font, Component.translatable("screen.quickmine.config.max_blocks.description"),
                 width / 2, top + 24, 0xFFFFFFFF);
-        graphics.drawCenteredString(font, Component.translatable("screen.quickmine.config.allowed_blocks"),
+        graphics.centeredText(font, Component.translatable("screen.quickmine.config.allowed_blocks"),
                 width / 2, top + 114, 0xFFFFFFFF);
-        graphics.drawWordWrap(font, Component.translatable("screen.quickmine.config.allowed_blocks.description"),
+        graphics.textWithWordWrap(font, Component.translatable("screen.quickmine.config.allowed_blocks.description"),
                 (width - contentWidth) / 2, top + 150, contentWidth, 0xFFAAAAAA);
         Component notice = errorMessage != null ? errorMessage : serverControlled
                 ? Component.translatable("screen.quickmine.config.server_controlled") : null;
         if (notice != null) {
-            graphics.drawWordWrap(font, notice, (width - contentWidth) / 2, top + 176,
+            graphics.textWithWordWrap(font, notice, (width - contentWidth) / 2, top + 176,
                     contentWidth, errorMessage == null ? 0xFFFFDD55 : 0xFFFF5555);
         }
     }

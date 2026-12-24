@@ -1,7 +1,5 @@
 package net.thonyy.quickmine;
 
-import net.minecraft.SharedConstants;
-import net.minecraft.server.Bootstrap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
@@ -15,8 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ToolProtectionTest {
     @BeforeAll static void initializeMinecraft() {
-        SharedConstants.tryDetectVersion();
-        Bootstrap.bootStrap();
+        net.thonyy.quickmine.TestMinecraft.init();
     }
 
     @Test void ironPickaxeStopsBeforeItsLastUse() {

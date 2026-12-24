@@ -23,6 +23,7 @@ A lightweight vein miner for Minecraft. Hold a key while mining and QuickMine br
 
 | Minecraft | Loaders | Branch | Requires |
 |---|---|---|---|
+| 26.1.2 | Fabric, NeoForge | [`26.1`](../../tree/26.1) | Architectury API (+ Fabric API on Fabric) |
 | 1.21.11 | Fabric, NeoForge | [`1.21.11`](../../tree/1.21.11) | Architectury API (+ Fabric API on Fabric) |
 | 1.21.10 | Fabric, NeoForge | [`1.21.10`](../../tree/1.21.10) | Architectury API (+ Fabric API on Fabric) |
 | 1.21.8 | Fabric, NeoForge | [`1.21.8`](../../tree/1.21.8) | Architectury API (+ Fabric API on Fabric) |
@@ -75,7 +76,7 @@ Visual options (outline, counter, opacity) are per player in `config/quickmine-c
 
 ## Building
 
-Requires JDK 21 (the 1.20.1 branch compiles for Java 17 but Gradle still runs on 21).
+Requires JDK 25 on the 26.1 branch (Minecraft 26.1 runs on Java 25) and JDK 21 on the older branches (the 1.20.1 branch compiles for Java 17 but Gradle still runs on 21).
 
 ```sh
 ./gradlew build          # jars in fabric/build/libs and neoforge/build/libs (forge/ on 1.20.1)
