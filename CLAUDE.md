@@ -4,7 +4,7 @@ Este arquivo fornece orientações ao Claude Code (claude.ai/code) ao trabalhar 
 
 ## Projeto
 
-QuickMine é um mod de Minecraft de vein miner (segure uma tecla enquanto minera para quebrar toda a veia de minério conectada). É um projeto Architectury multi-loader para Minecraft 26.1.2 (Java 25), com builds para Fabric e NeoForge a partir de um único módulo `common` compartilhado. As versões ficam no `gradle.properties` da raiz (`minecraft_version`, `mod_version`, `fabric_loader_version`, `neoforge_version`, `architectury_api_version`). É um repositório git com um branch por versão do Minecraft (`1.20.1` com Fabric e Forge, `1.21.8`, `1.21.10`, `1.21.11` e `26.1` com Fabric e NeoForge; este é o `26.1`); correções devem ser levadas para os outros branches de versão quando existirem. O `.env` (tokens) fica fora do git pelo `.gitignore`.
+QuickMine é um mod de Minecraft de vein miner (segure uma tecla enquanto minera para quebrar toda a veia de minério conectada). É um projeto Architectury multi-loader para Minecraft 26.1.2 (Java 25), com builds para Fabric e NeoForge a partir de um único módulo `common` compartilhado. As versões ficam no `gradle.properties` da raiz (`minecraft_version`, `mod_version`, `fabric_loader_version`, `neoforge_version`, `architectury_api_version`). É um repositório git com um branch por versão do Minecraft (`1.20.1` com Fabric e Forge, `1.21.8`, `1.21.10`, `1.21.11` e `26.1.2` com Fabric e NeoForge; este é o `26.1.2`); correções devem ser levadas para os outros branches de versão quando existirem. O `.env` (tokens) fica fora do git pelo `.gitignore`.
 
 ## Comandos
 
