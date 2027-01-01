@@ -2,6 +2,7 @@
 
 - Updated to Minecraft 26.1.2 (Fabric and NeoForge). Requires Java 25, Architectury API 20.2.20+ and, on Fabric, Fabric API 0.155.5+.
 - New "Tall Staircase Down" shape: like Staircase Down, but each step is one block taller, so you don't hit your head on the way down.
+- Replanted saplings are no longer broken by the same click that cut down the tree: they stay until you release the attack button and click again.
 - Same features as QuickMine 0.6.0 for Minecraft 1.21.11:
 - New mining shapes: besides the vein, dig a 3x3 tunnel, a staircase down or up, or a flat layer. Scroll while holding the activation key (or bind "Cycle Mining Shape") to switch; the outline shows the shape before you mine. Shapes skip containers and liquids.
 - Crop harvesting: breaking a fully grown crop harvests the grown crops around it and replants them with seeds from the harvest. Young crops are left to grow. Works with wheat, carrots, potatoes, beetroots, nether wart, cocoa and most modded crops.

@@ -49,6 +49,11 @@ public final class QuickMineHandler {
                         return EventResult.pass();
                     }
 
+                    // Also during QuickMine's own breaks: a dirt vein must not take the ground under the sapling.
+                    if (SaplingProtection.isProtected(player.getUUID(), pos)) {
+                        return EventResult.interruptFalse();
+                    }
+
                     if (!QuickMineState.isActive(player.getUUID())) {
                         return EventResult.pass();
                     }
@@ -101,7 +106,8 @@ public final class QuickMineHandler {
                 DropCollector leafDrops = finished && config.fellTrees
                         ? fellLeaves(level, player, mode, broken, config, creative) : null;
                 if (config.replantSaplings) {
-                    replantSaplings(level, player, targetState, broken, leafDrops, drops);
+                    QuickMineNetworking.protectSaplings(player,
+                            replantSaplings(level, player, targetState, broken, leafDrops, drops));
                 }
                 if (leafDrops != null) {
                     leafDrops.collect(player, startPos, config);
@@ -143,22 +149,24 @@ public final class QuickMineHandler {
     /**
      * Plants a sapling where the trunk met the ground: from the tree's own drops first, otherwise a matching one
      * from the player's inventory (never a different species picked at random).
+     * @return where saplings were planted
      */
-    private static void replantSaplings(ServerLevel level, ServerPlayer player, BlockState log, List<BlockPos> logs,
-                                        DropCollector leafDrops, DropCollector logDrops) {
+    private static List<BlockPos> replantSaplings(ServerLevel level, ServerPlayer player, BlockState log,
+                                                  List<BlockPos> logs, DropCollector leafDrops,
+                                                  DropCollector logDrops) {
         Set<Identifier> matching = new HashSet<>(
                 CropHarvest.saplingCandidates(BuiltInRegistries.BLOCK.getKey(log.getBlock())));
         Predicate<ItemStack> sameSpecies = stack -> matching.contains(BuiltInRegistries.ITEM.getKey(stack.getItem()));
         Predicate<ItemStack> anySapling = stack -> stack.is(ItemTags.SAPLINGS);
-        int planted = 0;
+        List<BlockPos> planted = new ArrayList<>(4);
         for (BlockPos pos : logs) {
             // Large trees stand on up to four trunk blocks; logs above the ground never qualify.
-            if (planted >= 4 || !level.getBlockState(pos).isAir()) {
+            if (planted.size() >= 4 || !level.getBlockState(pos).isAir()) {
                 continue;
             }
             ItemStack sapling = findSapling(player, sameSpecies, anySapling, leafDrops, logDrops);
             if (sapling == null || !(sapling.getItem() instanceof BlockItem blockItem)) {
-                return;
+                return planted;
             }
             BlockState state = blockItem.getBlock().defaultBlockState();
             if (!state.canSurvive(level, pos)) {
@@ -166,9 +174,10 @@ public final class QuickMineHandler {
             }
             if (consumeSapling(player, sapling.getItem(), leafDrops, logDrops)) {
                 level.setBlock(pos, state, Block.UPDATE_ALL);
-                planted++;
+                planted.add(pos.immutable());
             }
         }
+        return planted;
     }
 
     /** Peeks at the sapling that would be used, without consuming it. */
