@@ -25,7 +25,7 @@ publishMods {
         accessToken = secret('CURSEFORGE_TOKEN')
         projectId = rootProject.curseforge_id
         minecraftVersions.add(rootProject.minecraft_version)
-        javaVersions.add(JavaVersion.VERSION_21)
+        javaVersions.add(JavaVersion.VERSION_25)
         client = true
         server = true
     }
