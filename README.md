@@ -48,7 +48,7 @@ Install the mod on both the client and the server. [Mod Menu](https://modrinth.c
 ## Usage
 
 - Hold **V** (rebindable under Options > Controls > Key Binds > QuickMine) and mine a block.
-- While holding the key, **scroll** to switch shapes: Vein, 3x3 Tunnel, Staircase Down, Staircase Up, Flat Layer (1.21.11+).
+- While holding the key, **scroll** to switch shapes: Vein, 3x3 Tunnel, Staircase Down, Tall Staircase Down (26.1+), Staircase Up, Flat Layer (1.21.11+).
 - `/quickmine status` shows the active rules; `/quickmine reload` (operators) reloads the config file.
 
 ## Configuration

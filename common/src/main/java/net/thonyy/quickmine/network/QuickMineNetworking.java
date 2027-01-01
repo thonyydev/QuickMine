@@ -68,7 +68,7 @@ public final class QuickMineNetworking {
 
     public static void sendState(boolean active, MiningShape shape) {
         NetworkManager.sendToServer(
-                new QuickMineStatePayload(active, shape.ordinal())
+                new QuickMineStatePayload(active, shape.id())
         );
     }
 
@@ -85,7 +85,7 @@ public final class QuickMineNetworking {
         );
     }
 
-    /** @param shape the {@link MiningShape} ordinal; unknown values fall back to the vein */
+    /** @param shape the {@link MiningShape#id()}; unknown values fall back to the vein */
     public record QuickMineStatePayload(
             boolean active,
             int shape

@@ -9,9 +9,20 @@ import java.util.Locale;
 
 /** What a QuickMine break covers. VEIN follows the ore; the others are fixed shapes around the target. */
 public enum MiningShape {
-    VEIN, TUNNEL, STAIRS, STAIRS_UP, LAYER;
+    // Declared in menu order. The ids go over the network: never change or reuse one.
+    VEIN(0), TUNNEL(1), STAIRS(2), STAIRS_TALL(5), STAIRS_UP(3), LAYER(4);
 
     private static final MiningShape[] VALUES = values();
+
+    private final int id;
+
+    MiningShape(int id) {
+        this.id = id;
+    }
+
+    public int id() {
+        return id;
+    }
 
     public String translationKey() {
         return "shape.quickmine." + name().toLowerCase(Locale.ROOT);
@@ -23,7 +34,12 @@ public enum MiningShape {
 
     /** Unknown ids (another mod version) fall back to VEIN. */
     public static MiningShape byId(int id) {
-        return id >= 0 && id < VALUES.length ? VALUES[id] : VEIN;
+        for (MiningShape shape : VALUES) {
+            if (shape.id == id) {
+                return shape;
+            }
+        }
+        return VEIN;
     }
 
     public static MiningShape byName(String name) {
@@ -67,13 +83,15 @@ public enum MiningShape {
                     }
                 }
             }
-            case STAIRS, STAIRS_UP -> {
+            case STAIRS, STAIRS_TALL, STAIRS_UP -> {
                 // Each step is one block forward and one down (or up), three blocks tall so the player can
-                // walk it. Going up, the block under each step stays as its floor.
+                // walk it; the tall one adds a fourth so they don't hit their head running or jumping down.
+                // Going up, the block under each step stays as its floor.
                 int rise = this == STAIRS_UP ? 1 : -1;
+                int tall = this == STAIRS_TALL ? 4 : 3;
                 for (int step = 0; positions.size() < max; step++) {
                     BlockPos base = target.relative(facing, step).above(rise * step);
-                    for (int height = 0; height < 3 && positions.size() < max; height++) {
+                    for (int height = 0; height < tall && positions.size() < max; height++) {
                         positions.add(base.above(height));
                     }
                 }
