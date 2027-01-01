@@ -15,13 +15,13 @@ A lightweight vein miner for Minecraft. Hold a key while mining and QuickMine br
 - **Server-authoritative:** on a server, its rules apply to everyone. Claim mods, spawn protection and the world border are respected.
 - **Translations:** English, Portuguese (Brazil), Spanish, French, German, Russian, Chinese (Simplified), Japanese and Korean.
 
-> **Newer:** QuickMine for Minecraft 1.21.11 (0.6.0) and 26.1.2 (0.7.0) adds mining shapes (tunnel, staircases, layer), crop harvesting and sapling replanting. See the [`1.21.11`](../../tree/1.21.11) and [`26.1`](../../tree/26.1) branches.
+> **Newer:** QuickMine for Minecraft 1.21.11 (0.6.0) and 26.1.2 (0.7.0) adds mining shapes (tunnel, staircases, layer), crop harvesting and sapling replanting. See the [`1.21.11`](../../tree/1.21.11) and [`26.1.2`](../../tree/26.1.2) branches.
 
 ## Supported versions
 
 | Minecraft | Loaders | Branch | Requires |
 |---|---|---|---|
-| 26.1.2 | Fabric, NeoForge | [`26.1`](../../tree/26.1) | Architectury API (+ Fabric API on Fabric) |
+| 26.1.2 | Fabric, NeoForge | [`26.1.2`](../../tree/26.1.2) | Architectury API (+ Fabric API on Fabric) |
 | 1.21.11 | Fabric, NeoForge | [`1.21.11`](../../tree/1.21.11) | Architectury API (+ Fabric API on Fabric) |
 | 1.21.10 | Fabric, NeoForge | [`1.21.10`](../../tree/1.21.10) | Architectury API (+ Fabric API on Fabric) |
 | 1.21.8 | Fabric, NeoForge | [`1.21.8`](../../tree/1.21.8) | Architectury API (+ Fabric API on Fabric) |
@@ -69,7 +69,7 @@ Visual options (outline, counter, opacity) are per player in `config/quickmine-c
 
 ## Building
 
-Requires JDK 21, or JDK 25 on the 26.1 branch (the 1.20.1 branch compiles for Java 17 but Gradle still runs on 21).
+Requires JDK 21, or JDK 25 on the 26.1.2 branch (the 1.20.1 branch compiles for Java 17 but Gradle still runs on 21).
 
 ```sh
 ./gradlew build          # jars in fabric/build/libs and neoforge/build/libs (forge/ on 1.20.1)
